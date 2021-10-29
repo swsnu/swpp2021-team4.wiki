@@ -1,4 +1,3 @@
-# Requements and Specification Document
 ### Revision History
 Rev. 2.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Revised Version  
 Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-16&nbsp;&nbsp;&nbsp;Initial Version  
@@ -66,3 +65,5 @@ Moreover, *Tripick*’s detailed search filters suggest exact results that a use
 <br>
 
 ## User Interface
+
+<br>
