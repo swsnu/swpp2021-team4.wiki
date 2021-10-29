@@ -171,7 +171,304 @@ Then popup appears that says “Are you sure?”
 Then the route remains at my cart. 
 ~~~
 
+
+3. 
+~~~ 
+As a user not satisfied with the entire route but liked specific places that was a part of the route, 
+I want to add the specific place to my cart 
+so that I can add those places to my route later on.  
+~~~
+* Feature: Add specific place to cart   
+* Scenario: Click “Add this place to cart” button on the route detail page
+~~~
+Given I am on other's detail page  
+When I press “Add this place to cart”
+Then there should be a popup that I can select the folder in which the route will be included. 
+1) When I click “I’ll remember the folder on this page”, next time I click another button,
+  Then folder selection popup will not appear again. 
+  And specific place or entire route will be directly added to the same folder.
+2) When I do not click “I’ll remember the folder on this page”, each time I click a button, 
+   Then folder selection popup will appear.
+~~~
+
+4. 
+~~~  
+As a traveler not knowing a lot about tourist attractions,  
+I want to know more about the place on the route detail page  
+so that I can decide whether to add more places to my cart.
+~~~
+* Feature: Find out more information about specific place   
+* Scenario: Click toggle button besides each place
+~~~
+Given I am on other’s detail page  
+When I press toggle button besides each place
+Then description and basic information about the place should appear
+~~~
+
+### My Route Create Page
+1. 
+~~~ 
+As a user wanting to create a new route, 
+I want to create my route directly 
+so that I don’t have to spend a lot of time searching routes other people have shared. 
+~~~
+
+* Feature: Create their own travel routes 
+* Scenario: Click “create route” button on the main page after login   
+
+~~~
+Given I am on ‘Main Page’ 
+And I have already signed in
+When I press ‘create route’ button
+Then folder selection popup appears. 
+1) When I click one folder among several existing folders	
+Then I should be redirected to “my route create page” corresponding to the folder I clicked. 
+2) When I click “make a new one”
+Then the input that indicates new folder title appears.
+And I should fill out the input by writing down location information.
+And “search” button that enables me to search famous tourist attractions should appear in Places section.
+And the map should show the travel routes (routes in “My Routes” section) as map and marks places in “Places” section
+
+When there are places that I added to cart previously by looking at other people’s routes
+Then those places should show up in "Places" section. 
+When there is a route that I added to cart previously
+Then the route should show up as a default route in “my routes section”
+When there is no route that I added to cart
+Then I should be able drag and drop the place from “Places” section and reconfigure the trip.
+
+~~~
+
+2.  
+~~~ 
+As a user who is curious about famous tourist attractions, 
+I want to search famous tourist attraction 
+so that I can add more places to my route. 
+~~~
+
+* Feature: Add places to the cart and delete places from the cart while creating the route.  
+* Scenario: Add more places to the cart and delete specific place from the cart.  
+~~~
+Given I am on “My Route Create page” 
+And I have already selected the folder
+When I press ‘search’ button
+Then a list of tourist attractions within the specific region pops up. 
+1) When I click one of the places that popped up
+Then it should be added directly to the list of “Places” section
+2) When I click ‘cancel button’ 
+Then no changes should be made. 
+And I should be able to search specific place.
+When I search specific place
+Then matching place should appear. 
+When I click “delete” button 
+Then pop-up asking, “are you sure?” should appear
+1) When I click “yes”
+Then corresponding place should be deleted from the “Places” section
+2) When I click “no”
+Then no changes should be made
+~~~
+
+
+3.  
+~~~ 
+As a user planning a trip, 
+I want to add more places to my route or remove some places from my route 
+so that I can freely change my route.  
+~~~
+
+* Feature: Add or remove places they want to visit when creating a route.  
+* Scenario: Drag and drop places between “Places” and “My Routes” section  
+~~~
+Given I am on “My route create page” 
+And I have already added several places to “Places” section
+When I click one of the places in the “Places” section and drag and drop to the “My Routes” section
+Then the place I selected should be added to my route.
+When I click one the of the places in the “My Routes” section and drag and drop to the “Places” section
+Then the place I selected should be removed from my route and added to the “Places” section. 
+When I click “delete button” from the “Places” section
+Then popup appears that says “Are you sure?”
+1) When I click “yes”
+Then the place should disappear from the route
+2) When I click “no”
+Then the place should remain at the route
+~~~
+
+
+
+### My Route Page
+1. 
+~~~ 
+As a user who already created a route, 
+I want to share my route with other people 
+so that others can find it useful for later travel. 
+~~~
+
+* Feature: Share routes they created if they want. 
+* Scenario: Click “Share” button on “My Route page”
+
+~~~
+Given I am on ‘My Route Page” 
+When I click “share” button
+Then I should be redirected to “Post Detail Page”. 
+~~~
+
+2. 
+~~~ 
+As a user who already created a route, 
+I want to edit my route 
+so that I can change route information I saved. 
+~~~
+
+* Feature: Edit routes I created. 
+* Scenario: Click “Edit” button on “My Route page”
+
+~~~
+Given I am on ‘My Route Page” 
+When I click “Edit” button
+Then I should be redirected to “My Route Edit Page”. 
+~~~
+
+
+3. 
+~~~ 
+As a user who already created a route, 
+I want to delete my route 
+so that the route I created disappears.
+~~~
+
+* Feature: Delete the route I created.  
+* Scenario: Click “Delete” button on “My Route page”   
+
+~~~
+Given I am on ‘My Route Page” 
+When I click “Delete” button
+Then a pop-up asking, “Are you sure?” should appear
+1) When I click “yes”
+Then I should be redirected to previous page
+2) When I click “no”
+Then I should stay at the same page with no changes made
+
+~~~
+
+
+### Post Detail Page
+1. 
+~~~ 
+As a user who already shared the route with others, 
+I want to edit some information about my route 
+so that other people find my route more useful.
+~~~
+
+* Feature: Edit the routes  
+* Scenario: Edit the route already shared 
+
+~~~
+Given I am on “Post Detail Page” 
+Then “edit” button should appear
+When I click “edit” button 
+Then I should be redirected to “My Route Edit Page”
+~~~
+
+2. 
+~~~ 
+As a user who already shared the route with others, 
+I want to delete the route 
+so that other people can’t see it. 
+~~~
+
+* Feature: Delete the routes 
+* Scenario: Delete one or more places from the routes. 
+
+~~~
+Given I am on “Post Detail Page” 
+Then “delete” button should appear.
+When I click “delete” button 
+Then pop-up asking “are you sure?” should appear
+1) When I click “yes”
+Then the route I shared should be deleted and I should be redirected to previous page
+2) When I click “no”
+Then no changes should be made 
+~~~
+
+
+
+### User Info Page
+1. 
+~~~ 
+As a user of Tripick, 
+I want to access “User Info Page” 
+so that I can see my information
+~~~
+
+* Feature: Access “User Info Page”   
+* Scenario: Click “My Page” button on “Main Page” and should be able to access “User Info Page” page.  
+
+~~~
+Given I am on ‘Main Page” 
+And I have signed in to Tripick, 
+When I click “My Page” button, 
+Then I can access “User Info Page”
+And in the sidebar, user can either select the ‘folders’ toggle, ‘shared routes’ button, or ‘like routes’ button
+When I click ‘folders’ toggle
+Then folders the user created should appear. 
+  When I click one of those folders 
+  Then three tabs (Saved Routes, Place in cart, Route in cart) should appear.
+     When I click ‘Saved Routes’ tab
+       Then routes I saved inside the folder should appear
+     When I click ‘Place in cart’ tab 
+       Then places I added to the cart should appear
+     When I click ‘Route in cart’ 
+       Then routes I added to the cart should appear
+  When I click ‘shared routes’ button
+  Then routes I shared should appear
+  When I click ‘like routes’ button 
+  Then routes I pressed ‘like’ button should appear
+~~~
+
+2. 
+~~~ 
+As a user of Tripick, 
+I want to access “Edit Profile Page” 
+so that I can change my user information
+~~~
+
+* Feature: Access “Edit Profile Page” 
+* Scenario: Click “Edit My Profile” button on “User Info Page” page.  
+
+~~~
+Given I am on ‘Edit Profile Page”
+And I clicked 'Edit My Profile' button
+Then I should be redirected to 'Edit Profile Page'
+~~~
+
+
+
+### Edit Profile Page 
+1. 
+~~~ 
+As a user of Tripick, 
+I want to access “Edit My Profile” page 
+so that I can edit my profile information. 
+~~~
+
+* Feature: Edit profile image, username, nickname, password information.  
+* Scenario: Change user information.
+
+~~~
+Given I am on “Edit My Profile” page
+When I click profile image
+Then I should be able to select another image file. 
+When I select another image file
+Then profile image should be updated. 
+And when I fill in different username, nickname and password into username, nickname and password input
+And when I fill in same password with “check password” input
+Then “Confirm Change” button should be enables. –(1) )(2)
+When I click “Edit confirm” button, my profile information should be edited.
+Exception (1): If there is nothing that changed, “Confirm Change” button should be disabled. 
+Exception (2): If ‘password’ and ‘check password’ input are different, “Confirm Change” button should be disabled.
+~~~
 <br>
+
+
 
 ## User Interface
 
