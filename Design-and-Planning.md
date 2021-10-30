@@ -213,6 +213,39 @@ Each post in shared_posts only includes *id, thumbnail, title, author, like_coun
 | place/:id/cart/ | X              | Add place in cart | X               | Remove place in Cart |
 
 # Implementation Plan  
+| URL                         | page                 | Feature                                                    | Days | Sprints | Person            | Challenge                                       |
+| --------------------------- | -------------------- | ---------------------------------------------------------- | ---- | ------- | ----------------- | ----------------------------------------------- |
+|                             | NavBar               | redirection                                                | 1    | 3       | jeonwoo           |                                                 |
+|                             | raw data             | raw data makeup                                            | 3    | 3       | nayoung, jeongwoo |                                                 |
+| /sign_up                    | SignUpPage           | user sign up                                               | 1    | 3       | nayoung, jeongwoo |                                                 |
+| /sign_in                    | SignInPage           | user sign in                                               | 1    | 3       | nayoung, jeongwoo |                                                 |
+| /main                       | MainPage             | search filter                                              | 3    | 4       | nayoung, jeongwoo |                                                 |
+|                             |                      | show search results                                        | 2    | 4       | nayoung, jeongwoo |                                                 |
+|                             |                      | show serviceInfo, footer                                   | 1    | 5       | jeongwoo          |                                                 |
+| /post/:id                   | PostDetailPage       | header, likes, comments                                    | 1    | 3       | yebin             |                                                 |
+|                             |                      | route render, place description&info toggle                | 1    | 3       | mina, yebin       | retrieving place information from kakao map api |
+|                             |                      | add place, post to cart                                    | 2    | 3       | mina, yebin       |                                                 |
+|                             |                      | select folder modal                                        | 2    | 3       | mina, yebin       |                                                 |
+|                             |                      | markups in map                                             | 1    | 3       | nayoung, yebin    |                                                 |
+|                             |                      | paths in map                                               | 2    | 4       | jeongwoo, yebin   | show path using kakaonavi api                   |
+|                             |                      | (if author is current logged in user) edit ,delete post    | 1    | 3       | mina, yebin       |                                                 |
+|                             |                      | share post                                                 | 1    | 3       | yebin             |                                                 |
+| /post/create /post/:id/edit | CreateEditDetailPage | header                                                     | 3    | 3       | nayoung, yebin    | upload image on S3                              |
+|                             |                      | add, show, delete places in cart                           | 2    | 3       | mina, jeongwoo    |                                                 |
+|                             |                      | search place, show search results                          | 2    | 4       | mina              | image by machine learning                       |
+|                             |                      | add, delete days                                           | 1    | 3       | jeongwoo          |                                                 |
+|                             |                      | markups in map                                             | 1    | 3       | nayoung           |                                                 |
+|                             |                      | paths in map                                               | 2    | 4       | jeongwoo, yebin   |                                                 |
+|                             |                      | paths calculation                                          | 1    | 3       | jeongwoo          |                                                 |
+|                             |                      | write and show place description&info                      | 3    | 3       | mina, yebin       |                                                 |
+|                             |                      | drag and drop between My Routes&Places                     | 5    | 4       | jeongwoo, yebin   | drag and drop feature implementation            |
+|                             |                      | drag and drop between places in My Routes                  | 5    | 4       | jeongwoo, yebin   |                                                 |
+| /user_info/:id              | UserInfo Page        | sidebar                                                    | 1    | 3       | yebin             |                                                 |
+|                             |                      | show and delete Saved Routes, Place in cart, Route in cart | 1    | 3       | yebin, nayoung    |                                                 |
+|                             |                      | shared route, liked route                                  | 1    | 3       | yebin             |                                                 |
+|                             |                      | edit, delete folder                                        | 1    | 3       | yebin             |                                                 |
+| /edit_profile               | Edit Profile Page    | edit profile image/username/password                       | 1    | 3       | nayoung, yebin    |                                                 |
+
 
 # Testing Plan   
 ### Unit Testing
