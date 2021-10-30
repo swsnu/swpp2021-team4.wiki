@@ -5,7 +5,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 
 # Design Details 
 ### Model
-![Model](https://user-images.githubusercontent.com/68706684/139519410-b8cb236d-160c-48b7-b021-01b6c9a2f4c0.png)  
+![model](https://user-images.githubusercontent.com/68706684/139520167-3908b872-55e6-4e99-a2cd-dd78cba8f55a.png)
 
 ### Views
 
