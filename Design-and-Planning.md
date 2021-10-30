@@ -277,8 +277,8 @@ response : { folder }
 ```
 - GET user/:id/folder/:fid/
 ```
-request : { folder_name, posts }
-response : { folder }
+request : { authorization }
+response : { posts }
 ```
 Each post in posts only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
 - PUT user/:id/folder/:fid/
