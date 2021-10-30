@@ -95,7 +95,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 
 9. `User Info Page`
 * Contains profile information about the user
- 1) If the logged in user is same as the user in user page: 
+* If the logged in user is same as the user in user page: 
     * If a user clicks “Edit My Profile” button -> moves to `Edit Profile page`
     * In the sidebar, user can either select the ‘folders’ toggle, ‘shared routes’ button, or ‘like routes’ button   
 	*  If a user clicks ‘folders’ toggle -> folders the user created appear.   
@@ -105,7 +105,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
               iii) If a user clicks ‘Route in cart’ -> routes the user added to the cart appear.   
     * If a user clicks ‘shared routes’ button -> routes the user shared appear
     * If a user clicks ‘like routes’ button -> routes the user pressed ‘like’ button should appear
- 2) If the logged in user is different from the user in user page:    
+* If the logged in user is different from the user in user page:    
     The route list the user shared with others should appear along with profile information. 
 
 9. `Edit Profile Page`
