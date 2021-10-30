@@ -148,10 +148,10 @@ so that I can see the routes more in detail.
 Given I am on ‘Main’ page
 When I press title or image of each route
 Then I should be redirected to the route detail page. 
-And I should be able to see basic information about corresponding route, including title, author, location, duration, season recommendation, and theme info. `Sprint 3`
-And the page should contain the number of likes and comments regarding the route. `Sprint 3`
-And the page should contain daily routes, specific places that consist of each route, transportation information between each place on the left section of the page.`Sprint 3`
-And the page should contain a map that marks route information `Sprint 4` and comments that other users wrote regarding the route on the right section of the page. `Sprint 3`
+And I should be able to see basic information about corresponding route, including title, author, location, duration, season recommendation, and theme info. [Sprint 3]
+And the page should contain the number of likes and comments regarding the route. [Sprint 3]
+And the page should contain daily routes, specific places that consist of each route, transportation information between each place on the left section of the page.[Sprint 3]
+And the page should contain a map that marks route information [Sprint 4] and comments that other users wrote regarding the route on the right section of the page. [Sprint 3]
 ~~~
 
 2. `Sprint 3`
@@ -216,7 +216,7 @@ so that I can decide whether to add more places to my cart.
 ~~~
 Given I am on other’s detail page  
 When I press toggle button besides each place
-Then description and basic information about the place should appear
+Then description and basic information about the place should appear.
 ~~~
 
 ### My Route Create Page
