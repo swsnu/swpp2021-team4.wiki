@@ -257,12 +257,12 @@ response : { }
 - GET user/:id/
 ```
 request : { }
-response : { username, email, password }
+response : { profileImage, username, email, password }
 ```
 - PUT user/:id/
 ```
-request : { authorization, username, email, password }
-response : { username, email, password }
+request : { authorization, profileImage, username, email, password }
+response : { profileImage, username, email, password }
 ```
 - GET user/:id/folder/
 ```
