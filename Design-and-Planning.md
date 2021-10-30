@@ -119,11 +119,12 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 ### Frontend Design
 
 ### 1. Component Organizations
-
-![스크린샷 2021-10-30 오후 5.46.15.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/fda28fc2-0689-4536-91d8-38db82689633/스크린샷_2021-10-30_오후_5.46.15.png)
-![스크린샷 2021-10-30 오후 5.47.41.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/a2bf4356-3624-48b0-aa51-53d2b20bca68/스크린샷_2021-10-30_오후_5.47.41.png)
-![스크린샷 2021-10-30 오후 5.51.58.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/2511ee3c-d785-49c9-b6e7-5c7002b5db00/스크린샷_2021-10-30_오후_5.51.58.png)
-![스크린샷 2021-10-30 오후 5.51.20.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e8fefd1f-35f0-4347-8e99-cc92f2c480a3/스크린샷_2021-10-30_오후_5.51.20.png)
+**Containers**
+<img width="756" alt="container1" src="https://user-images.githubusercontent.com/81066071/139526962-87938dbc-afae-4d48-9c1a-85e82f449878.png">
+<img width="630" alt="container2" src="https://user-images.githubusercontent.com/81066071/139526968-a9240f3b-5763-4946-b89e-78fe338fb46c.png">
+**Components**
+<img width="791" alt="component3" src="https://user-images.githubusercontent.com/81066071/139527010-8a3a3d13-137d-442a-81bd-453dd6e9df6c.png">
+<img width="789" alt="component4" src="https://user-images.githubusercontent.com/81066071/139527023-af38370a-eca8-49bf-81ec-5367f532c23e.png">
 
 ### 2. Component functionalities
 
