@@ -117,6 +117,114 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 -	If a user clicks ‘Confirm Change’ button -> moves to `UserInfo Page` with changes saved
 
 ### Frontend Design
+
+### Redux Action Creators
+
+### 1. User Action
+
+
+**[state]**
+
+- loggedUser: user Object(`{ id: int, email: string, username: string, pass, profile_image: string }`)
+
+**[action]**
+
+- signup(email: string, username: string, password: string)
+  - `POST('/signup/')`
+  - create new user with email, username and password
+
+- signin(email: string, password: string)
+  - `POST('/signin/')`
+  - signin
+
+- signout(authorization: (sessionId), email: string, password: string)
+  - `POST('/signout/')`
+  - signout
+
+- editUserInfo(authorization: (sessionId), image_url: string|null, userName: string, password: string)
+  - `PUT('/user/:id/')`
+  - edit user infomation
+
+### 2. Post Action
+
+**[state]**
+
+- currentPost: Post Object(`{title: string, author_id: number, header_img: string, days: number, folder_id: number, is_shared, theme, comment: [], season: string, location: object, availableWithOutCar: string}`)
+  
+- folderList: folder Object(`{id: number, title: string, routes: [], places: []}[]`)
+
+**[action]**
+
+- getPost(post_id)
+  - `GET('post/:post_id/')`
+  - get specific post data and save it to redux state 'currentPost'
+  
+<br>
+
+- editPost(authorization: (sessionId), post_id, postData)
+  - `PUT('post/:post_id/')`
+  - edit specific post with postData and save it to redux state 'currentPost'
+  
+<br>
+
+- deletePost(authorization: (sessionId), post_id)
+  - `DELELTE('post/:post_id/')`
+  - delete specific post
+
+<br>
+
+- createPost(authorization: (sessionId), postData)
+  - `POST('post/)`
+  - create new post with postData
+
+<br>
+
+- getFolderList(authorization: (sessionId), user_id: number)
+  - `GET('/user/:user_id/folder/')`
+  - get folder List. Each contain places or routes
+  
+<br>
+
+- createFolder(authorization: (sessionId), user_id: number, title: string, folder_id: string)
+  - `POST('user/:folder_id/folder')`
+  - create new folder with title input
+  
+<br>
+
+- deleteFolder(authorization: (sessionId), user_id, folder_id)
+  - `DELETE('user/:user_id/folder/:folder_id/')`
+  - delete specific folder
+  
+<br>
+
+- editFolder(authorization: (sessionId), user_id: number, folder_id: number, title: string)
+  - `PUT('user/:user_id/folder/:folder_id/')`
+  - edit specific folder's title with title input
+  
+<br>
+
+- addPlaceToFolder(authorization: (sessionId), place_id: number, folder_id: number)
+  - `POST('place/:place_id/cart/')`
+  - add place to specific folder (folder_id is delivered into `POST` body)
+  
+<br>
+
+- deletePlaceFromFolder(authorization: (sessionId), place_id: number, folder_id: number)
+  - `DELETE('place/:place_id/cart/')`
+  - delete place from specific folder (folder_id is delivered into `DELETE`, body)
+  
+<br>
+
+- addPostToFolder(authorization: (sessionId), post_id: number, folder_id: number)
+  - `POST('place/:post_id/cart/')`
+  - add post to specific folder (folder_id is delivered into `POST` body)
+  
+<br>
+
+- deletePostFromFolder(authorization: (sessionId), post_id: number, folder_id: number)
+  - `DELETE('place/:post_id/cart/')`
+  - delete post from specific folder (folder_id is delivered into `DELETE`, body)
+
 ### Backend Design
 The frontend and the backend exchange parsed json data using Restful API described below. Objects on json data inlcude all the fields if there is not any other statement.
 ### **User**
