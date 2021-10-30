@@ -118,9 +118,113 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 
 ### Frontend Design
 
-### Redux Action Creators
+### 1. Component functionalities
 
-### 1. User Action
+### Containers
+
+1. **Search**
+   - onClickSearchButton() - call `GET 'place/search/'` api. Finds results that match search filters.
+   - onChangeSearchForm(): change search filter(day, season, theme, transportation, location and keywords) inputs using useState hook
+1. **SearchResultList**
+2. **SignUp**
+   - onClickSignInButton() - call `POST 'user/login/'`. Login user with 'userInputs' argument
+   - onChangeInputs()- change userInputs(with 'userEmail', 'userPassword' key) by using useState hook
+1. **SignUp**
+   - onClickSignUpButton() - call `POST 'user/signup/'` api. Signup user 'userInputs' argument then redirect to MainPage
+   - onChangeInputs(): change userInputs(with 'userName', 'userPassword', checkUserPassword', 'userEmail' key) by using useState hook
+1. **PostDetail**
+   - onClickPostLikeButton() 
+   - when the POST was not been liked, call `POST 'post/:id/like/'` api. Add the user's like to the post.
+   - when the POST already been liked, call `DELETE 'post/:id/like'` api. Erase the user's like to the post.
+   - onClickAddRouteCartButton() 
+   - when 'isFolderRemebered' bool is false, open FolderSelectModal with the post.id, author.id, fromPlace
+   - when 'isFolderRemembered' bool is true, call `POST 'post/:id/cart/'` api. Add the post into users' likes
+   - onClickAddPlaceCartButton() 
+   - when 'isFolderRemebered' bool is false, open FolderSelectModal with the place.id, author.id, fromPlace
+   - when 'isFolderRemembered' bool is true, call `POST 'place/:id/cart/'` api. Add the place into users' likes
+   - onClickUserProfile() - redirects to UserInfoPage
+   - onClickMapDayOption() - filters 'places' data inside the places that matches the user's selected day option
+   - onClickEditPostButton() - if the author is currently logged user, it redirects to EditMyRoutePage
+   - onClickDeletePostButton() - if the author is logged user, call `DELETE 'post/:id/'` api
+1. **FolderSelectModal**
+   - onClickAddFolder() - call `POST 'user/:id/folder/'` api. Create a new folder with 'folderName' argument
+   - onClickCloseModal() - close the Modal
+   - onClickFolderSelectButton()
+   -  when 'fromPlace' is true, call `POST 'place/:id/cart/'`. add the place into users' cart
+   - when 'fromPlace' is false, call `POST 'post/:id/cart/'`. add the post into user's cart and execute onClickMoveCreatePage()
+   - onClickMoveCreatePage() - redirects to CreateEditRoutePage
+1. **CommentContainer**
+   - onClickCommentCreateButton() - call `POST 'post/:id/comment/'`. Create new comment into the post
+   - onClickCommentDeleteButton() - when the author is currently logged in user, call `DELETE 'post/:id/comment/:cid/'`. Delete the user's comment into the post
+   - onClickCommentEditButton() - when the author is currently logged in user, call `PUT 'post/:id/comment/:cid/'`. Edit the user's comment into the post with 'newComment' data
+1. **UserInfo**
+2. **EditProfile**
+    - onClickUploadImageButton() - call `PUT 'user/:id/'` api. edit user's profile with 'profileImage' data
+    - onClickEditSubmitButton() - call `PUT 'user/:id/'` api. edit user's profile with 'userInputs' data
+    - onChangeInputs() - change userEmail and userName with the given input
+3. **CreateEditPost**
+    - onClickCompleteButton() - call `POST 'post/'`api to create new Post or call `PUT 'post/:id/'` to edit the original Post depending on from where user comes to this page. After calling api, user is redirected to the previous page
+    - onChangePostInfoData() - change one of the fields in header section
+    - onClickToggleTabButton() - change type of left-most tab between 'search' and 'place'
+
+### Components
+
+1. **NavBar**
+    - onClickLogo() - redirect to MainPage
+    - onClickSignUpTab() - redirect to SignUpPage
+    - onClickSignInTab() - redirect to SignInPage
+    - onClickSignOutTab() - call `POST 'user/logout/'` api. Logout the user.
+    - onClickSearchTab() - redirect to MainPage
+    - onClickCreateRouteTab() - redirect to CreateEditPostPage
+    - onClickMyPageTab() - redirect to UserInfoPage
+    - onCheckLoggedIn() - check whether the user is logged in or not
+2. **PostItem**
+    - onClickPostItem()- redirect to PostDetailPage
+3. **ServiceInfo**
+4. **Footer**
+5. **Route**
+6. **Place**
+    - onClickDescription(): expand description section of specific place and also show place informations like address and contact.
+    - onChangeDescription(): change the value of description as user input
+7. **DistanceTime**
+8. **Comment**
+9. **Map**
+    - onClickDropdownButton() - show the list of days. the list contains 'total' option
+    - onClickDay() - change selectedDay state as select day. The map only shows markers of place belonging to that day
+
+        ***Create/Edit page only**
+
+- onClickPlace() - if selectedDay state is 'total' and certain place is clicked, the markers belonging to same day with selected one are highlighted. And the 'currentTabDay' state of 'MyRoute' component is also changed
+1. **Profile**
+    - onClickEditProfileButton() - redirect to EditProfileInfoPage
+2. **MyProfileTabs**
+    - onClickFolderTitle() - call `GET 'user/:id/folder/'` api. Render all posts that the user made.
+    - onClickFolder() -  call `GET 'user/:id/folder/'` api. Render all the folders that the user made.
+    - onClickLikedPosts() - call `GET 'user/:id/like/'` api. Render all the posts that the user liked.
+    - onClickSharedPosts() -  call `GET 'user/:id/share/'` api. Render all the posts that the user shared.
+    - onClickPostTitle() -  redirect to PostDetailPage
+    - onClickEditFolder() -  call `PUT user/:id/folder/:fid/'` api. Edit folder name with 'folderName' argument
+    - onClickDeleteFolder() - call `DELETE 'user/:id/folder/:fid'` api. Delete the folder
+    - onClickRemovePlaceCart() - call `DELETE 'place/:id/cart/'` api. Remove places in cart
+    - onClickRemovePostCart() - call. `DELETE 'post/:id/cart/'` api. Remove posts in cart
+3. **OtherProfileTabs**
+    - onClickPostTitle(): redirect to PostDetailPage
+4. **SearchTab**
+    - onChangeSearchQuery() - save changed search query text to 'searchQuery' state
+    - onClickSearchButton() - call `GET 'place/search/'` api to get search results based on search query
+    - onClickAddtoCartButton() - call `POST 'place/:id/cart/'` api to add specific place into current folder and to use it in 'place' tab
+5. **MyPlaceList**
+    - onDragPlace() - drag clicked place inside create/edit page. If user drops the place inside route section, the order of the route rearranged depending on where user drops. If user drops the place inside places tab section, the place removed from route and add to place tab(cart)
+6. **MyRoutes**
+    - onClickDayButton() - change current route tab as clicked day's route
+    - onClickAddDayButton() - add one more day
+    - onDragPlace() - drag clicked place inside create/edit page. If user drops the place inside route section, the order of the route rearranged depending on where user drops. If user drops the place inside places tab section, the place removed from route and add to place tab(cart).
+    - onClickPathTransportation() - change path's transportation type. The kinds of Types are as follows: car, foot, bike and bus.
+    - onClickDeleteDayButton() - remove clicked day and move the places belonging that day to places tab
+
+### 2. Redux Action Creators
+
+### (1) User Action
 
 
 **[state]**
@@ -145,7 +249,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
   - `PUT('/user/:user_id/')`
   - edit user infomation
 
-### 2. Post Action
+### (2) Post Action
 
 **[state]**
 
