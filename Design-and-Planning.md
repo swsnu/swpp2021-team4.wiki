@@ -114,6 +114,46 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 
 ### Frontend Design
 ### Backend Design
+The frontend and the backend exchange parsed json data using Restful API described below.
+<br>
+<br>
+
+### **User**
+| API                   | GET              | POST            | PUT              | DELETE                            |
+| --------------------- | ---------------- | --------------- | ---------------- | --------------------------------- |
+| user/signup/          | X                | Create new user | X                | X                                 |
+| user/login/           | X                | Login           | X                | X                                 |
+| user/logout/          | X                | Logout          | X                | X                                 |
+| user/:id/             | Get user info    | X               | Edit user info   | X                                 |
+| user/:id/folder/      | Get all folders  | Create folder   | X                | X                                 |
+| user/:id/folder/:fid/ | Get a folder     | X               | Edit folder name | Delete folder </br>and components |
+| user/:id/like/        | Get liked posts  | X               | X                | X                                 |
+| user/:id/share/       | Get shared posts | X               | X                | X                                 |
+
+When we get a folder(or all folders), folder includes only *id, name, and post array*. Each post incldues *id, thumbnail, title, author, like_count, comment_count, is_shared*.  
+<br>
+
+### **Post**
+| API                    | GET                    | POST                   | PUT            | DELETE              |
+| ---------------------- | ---------------------- | ---------------------- | -------------- | ------------------- |
+| post/                  | Get posts              | Create post            | X              | X                   |
+| post/search/           | Get post search result | X                      | X              | X                   |
+| post/:id/              | Get post information   | X                      | Edit post info | Delete post         |
+| post/:id/cart/         | X                      | Add post in cart       | X              | Remove post in Cart |
+| post/:id/like/         | X                      | Like post              | X              | Unlike post         |
+| post/:id/comment/      | Get comments on post   | Create comment on post | X              | X                   |
+| post/:id/comment/:cid/ | X                      | X                      | Edit comment   | Delete comment      |
+
+<br>
+
+### **Place**
+| API             | GET            | POST              | PUT             | DELETE               |
+| --------------- | -------------- | ----------------- | --------------- | -------------------- |
+| place/          | X              | Create place      | X               | X                    |
+| place/:id/      | Get place info | X                 | Edit place info | Delete place         |
+| place/:id/cart/ | X              | Add place in cart | X               | Remove place in Cart |
+<br>
+
 
 # Implementation Plan  
 
