@@ -11,7 +11,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 
 1. `Sign Up Page` (/sign_up)
 -	Signing up a new user
--	Duplicate check for ‘ID and ‘email’
+-	Duplicate check for ‘email’ and 'username'
 -	If a user clicks ‘Sign up’ button -> moves to `Main Page`
 
 2. `Sign In Page` (/sign_in)
