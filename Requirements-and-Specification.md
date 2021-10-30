@@ -471,5 +471,6 @@ Exception (2): If ‘password’ and ‘check password’ input are different, �
 
 
 ## User Interface
+![image](https://user-images.githubusercontent.com/68706684/139519040-4ef134f9-5bd3-4822-8d3d-ea3c5e4d2b00.png)
 
 <br>
