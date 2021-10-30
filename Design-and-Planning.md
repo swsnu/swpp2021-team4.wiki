@@ -117,7 +117,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 
 ### Frontend Design
 ### Backend Design
-The frontend and the backend exchange parsed json data using Restful API described below.
+The frontend and the backend exchange parsed json data using Restful API described below. Objects on json data inlcude all the fields if there is not any other statement.
 ### **User**
 | API                   | GET              | POST            | PUT              | DELETE                       |
 | --------------------- | ---------------- | --------------- | ---------------- | ---------------------------- |
