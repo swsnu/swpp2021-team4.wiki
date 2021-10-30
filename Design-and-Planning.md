@@ -427,6 +427,8 @@ request : { authorization, folder_id }
 response : {  }
 ``` 
 # Implementation Plan  
+There are a number of tasks for future sprints. However, some tasks need dependencies that have to be addressed before starting the tasks. For example, every model should be made first according to model design before writing Frontend components since there are several pages that should fetch model data. Additionally, our team will make raw data to test whether post detail page works as expected.   
+
 | URL                         | page                 | Feature                                                    | Days | Sprints | Person            | Challenge                                       |
 | --------------------------- | -------------------- | ---------------------------------------------------------- | ---- | ------- | ----------------- | ----------------------------------------------- |
 |                             | NavBar               | redirection                                                | 1    | 3       | jeonwoo           |                                                 |
