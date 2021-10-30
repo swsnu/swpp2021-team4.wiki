@@ -130,7 +130,70 @@ The frontend and the backend exchange parsed json data using Restful API describ
 | user/:id/like/        | Get liked posts  | X               | X                | X                                 |
 | user/:id/share/       | Get shared posts | X               | X                | X                                 |
 
-When we get a folder(or all folders), folder includes only *id, name, and post array*. Each post incldues *id, thumbnail, title, author, like_count, comment_count, is_shared*.  
+- POST user/signup/
+```
+request : { email, password, username }
+response : { }
+```
+- POST user/signin/
+```
+request : { email, password }
+response : { }
+```
+- POST user/signout/
+```
+request : { authorization }
+response : { }
+```
+- GET user/:id/
+```
+request : { }
+response : { username, email, password }
+```
+- EDIT user/:id/
+```
+request : { username, email, password }
+response : { }
+```
+- GET user/:id/folder/
+```
+request : { }
+response : { folders }
+```
+Folders only include *id, name,* and *posts* fields. Each post only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
+- POST user/:id/folder/
+```
+request : { folder_name }
+response : {  }
+```
+- GET user/:id/folder/:fid/
+```
+request : { folder_name, posts }
+response : {  }
+```
+Each post in posts only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
+- PUT user/:id/folder/:fid/
+```
+request : { folder_name }
+response : {  }
+```
+- DELETE user/:id/folder/:fid/
+```
+request : {  }
+response : {  }
+```
+- GET user/:id/like/
+```
+request : { liked_posts }
+response : {  }
+```
+Each post in liked_posts only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
+- GET user/:id/share/ 
+```
+request : { shared_posts }
+response : {  }
+```
+Each post in shared_posts only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
 ### **Post**
 | API                    | GET                    | POST                   | PUT            | DELETE              |
 | ---------------------- | ---------------------- | ---------------------- | -------------- | ------------------- |
