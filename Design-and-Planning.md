@@ -119,8 +119,8 @@ The frontend and the backend exchange parsed json data using Restful API describ
 | API                   | GET              | POST            | PUT              | DELETE                            |
 | --------------------- | ---------------- | --------------- | ---------------- | --------------------------------- |
 | user/signup/          | X                | Create new user | X                | X                                 |
-| user/login/           | X                | Login           | X                | X                                 |
-| user/logout/          | X                | Logout          | X                | X                                 |
+| user/signin/          | X                | Sign in         | X                | X                                 |
+| user/signout/         | X                | Sign out        | X                | X                                 |
 | user/:id/             | Get user info    | X               | Edit user info   | X                                 |
 | user/:id/folder/      | Get all folders  | Create folder   | X                | X                                 |
 | user/:id/folder/:fid/ | Get a folder     | X               | Edit folder name | Delete folder </br>and components |
