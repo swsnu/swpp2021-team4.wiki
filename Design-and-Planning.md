@@ -12,12 +12,12 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 -	Duplicate check for ‘ID and ‘email’
 -	If a user clicks ‘Sign up’ button -> moves to `Main Page`
 
-2. `Login Page` (/sign_in)
+2. `Sign In Page` (/sign_in)
 -	Logging in with existing user account
 -	If a user clicks ‘Sign up’ button -> moves to `Sign up page`
 -	If a user clicks ‘Sign in’ button -> moves to `Main Page`
 
-3. `Header`
+3. `NavBar`
 -	Header block will always be on the top of the page
 -	If a user is logged in, three buttons (“Create Route”, “My Page”, “Sign out”) will show up 
 	- If a user clicks “Create Route” button -> moves to `My route create page`
