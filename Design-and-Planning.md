@@ -108,6 +108,10 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
  2) If the logged in user is different from the user in user page:    
     The route list the user shared with others should appear along with profile information. 
 
+9. `Edit Profile Page`
+-	A user can change ID/nickname/password
+-	If a user clicks ‘Confirm Change’ button -> moves to `UserInfo Page` with changes saved
+
 ### Frontend Design
 ### Backend Design
 
