@@ -119,26 +119,26 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 ### Backend Design
 The frontend and the backend exchange parsed json data using Restful API described below.
 ### **User**
-| API                   | GET              | POST            | PUT              | DELETE                            |
-| --------------------- | ---------------- | --------------- | ---------------- | --------------------------------- |
-| user/signup/          | X                | Create new user | X                | X                                 |
-| user/signin/          | X                | Sign in         | X                | X                                 |
-| user/signout/         | X                | Sign out        | X                | X                                 |
-| user/:id/             | Get user info    | X               | Edit user info   | X                                 |
-| user/:id/folder/      | Get all folders  | Create folder   | X                | X                                 |
-| user/:id/folder/:fid/ | Get a folder     | X               | Edit folder name | Delete folder </br>and components |
-| user/:id/like/        | Get liked posts  | X               | X                | X                                 |
-| user/:id/share/       | Get shared posts | X               | X                | X                                 |
+| API                   | GET              | POST            | PUT              | DELETE                       |
+| --------------------- | ---------------- | --------------- | ---------------- | ---------------------------- |
+| user/signup/          | X                | Create new user | X                | X                            |
+| user/signin/          | X                | Sign in         | X                | X                            |
+| user/signout/         | X                | Sign out        | X                | X                            |
+| user/:id/             | Get user info    | X               | Edit user info   | X                            |
+| user/:id/folder/      | Get all folders  | Create folder   | X                | X                            |
+| user/:id/folder/:fid/ | Get a folder     | X               | Edit folder name | Delete folder and components |
+| user/:id/like/        | Get liked posts  | X               | X                | X                            |
+| user/:id/share/       | Get shared posts | X               | X                | X                            |
 
 - POST user/signup/
 ```
 request : { email, password, username }
-response : { }
+response : { authorization }
 ```
 - POST user/signin/
 ```
 request : { email, password }
-response : { }
+response : { authorization }
 ```
 - POST user/signout/
 ```
@@ -150,10 +150,10 @@ response : { }
 request : { }
 response : { username, email, password }
 ```
-- EDIT user/:id/
+- PUT user/:id/
 ```
-request : { username, email, password }
-response : { }
+request : { authorization, username, email, password }
+response : { username, email, password }
 ```
 - GET user/:id/folder/
 ```
@@ -163,47 +163,121 @@ response : { folders }
 Folders only include *id, name,* and *posts* fields. Each post only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
 - POST user/:id/folder/
 ```
-request : { folder_name }
-response : {  }
+request : { authorization, folder_name }
+response : { folder }
 ```
 - GET user/:id/folder/:fid/
 ```
 request : { folder_name, posts }
-response : {  }
+response : { folder }
 ```
 Each post in posts only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
 - PUT user/:id/folder/:fid/
 ```
-request : { folder_name }
-response : {  }
+request : { authorization, folder_name }
+response : { folder }
 ```
 - DELETE user/:id/folder/:fid/
 ```
-request : {  }
+request : { authorization }
 response : {  }
 ```
 - GET user/:id/like/
 ```
-request : { liked_posts }
-response : {  }
+request : { authorization }
+response : { liked_posts }
 ```
 Each post in liked_posts only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
 - GET user/:id/share/ 
 ```
-request : { shared_posts }
-response : {  }
+request : { authorization }
+response : { shared_posts }
 ```
 Each post in shared_posts only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
+
 ### **Post**
 | API                    | GET                    | POST                   | PUT            | DELETE              |
 | ---------------------- | ---------------------- | ---------------------- | -------------- | ------------------- |
-| post/                  | Get posts              | Create post            | X              | X                   |
+| post/                  | Get all posts          | Create post            | X              | X                   |
 | post/search/           | Get post search result | X                      | X              | X                   |
 | post/:id/              | Get post information   | X                      | Edit post info | Delete post         |
 | post/:id/cart/         | X                      | Add post in cart       | X              | Remove post in Cart |
 | post/:id/like/         | X                      | Like post              | X              | Unlike post         |
 | post/:id/comment/      | Get comments on post   | Create comment on post | X              | X                   |
 | post/:id/comment/:cid/ | X                      | X                      | Edit comment   | Delete comment      |
+- GET post/  
+```
+request : {  }
+response : { posts }
+```
+- POST post/
+```
+request : { authorization, post }
+response : { post }
+```
+Post includes all necessary fields.
+- GET post/search/ 
+```
+request : { keyword, filter }
+response : { posts }
+```
+Filters include *days, location, theme, season*, and *availablity without car*.
+Each post in liked_posts only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
+- GET post/:id/
+```
+request : { post }
+response : {  }
+```
+- PUT post/:id/
+```
+request : { authorization, post }
+response : { post }
+```
+- DELETE post/:id/
+```
+request : { authorization }
+response : {  }
+```
+- POST post/:id/cart/
+```
+request : { authorization, folder_id }
+response : { folder }
+```
+- DELETE post/:id/cart/
+```
+request : { authorization }
+response : {  }
+```
+- POST post/:id/like/ 
+```
+request : { authorization }
+response : {  }
+```  
+- DELETE post/:id/like/
+```
+request : { authorization }
+response : {  }
+```  
+- GET post/:id/comment/
+```
+request : {  }
+response : { comments }
+```
+- POST post/:id/comment/
+```
+request : { authorization, content }
+response : { comment }
+```
+- PUT post/:id/comment/:cid/ 
+```
+request : { authorization, content }
+response : { comment }
+```
+- DELETE post/:id/comment/:cid/
+```
+request : { authorization }
+response : {  }
+``` 
 
 ### **Place**
 | API             | GET            | POST              | PUT             | DELETE               |
@@ -211,7 +285,36 @@ Each post in shared_posts only includes *id, thumbnail, title, author, like_coun
 | place/          | X              | Create place      | X               | X                    |
 | place/:id/      | Get place info | X                 | Edit place info | Delete place         |
 | place/:id/cart/ | X              | Add place in cart | X               | Remove place in Cart |
-
+- POST place/
+```
+request : { authorization, place }
+response : { place }
+``` 
+- GET place/:id/
+```
+request : {  }
+response : { place }
+``` 
+- PUT place/:id/
+```
+request : { authorization, place }
+response : { place }
+``` 
+- DELETE place/:id/
+```
+request : { authorization }
+response : {  }
+``` 
+- POST place/:id/cart/
+```
+request : { authorization, folder_id }
+response : { folder }
+``` 
+- DELETE place/:id/cart/
+```
+request : { authorization }
+response : {  }
+``` 
 # Implementation Plan  
 | URL                         | page                 | Feature                                                    | Days | Sprints | Person            | Challenge                                       |
 | --------------------------- | -------------------- | ---------------------------------------------------------- | ---- | ------- | ----------------- | ----------------------------------------------- |
