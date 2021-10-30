@@ -81,7 +81,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 * User can also edit route information such as location, days, and season recommendation
 * If a user clicks “update” button-> moves to `My Route Page`
 
-7. `My Route Page` (/my_route/:id)
+7. `My Route Page` (/post/:id)
 * If a user clicks “share” button -> moves to `Post Detail page`
 * If a user clicks “Edit” button -> moves to `My Route Edit page`
 * If a user clicks “Delete” button -> a pop-up asking, “Are you sure?” appears
