@@ -245,7 +245,7 @@ response : { folder }
 ```
 - DELETE post/:id/cart/
 ```
-request : { authorization }
+request : { authorization, folder_id }
 response : {  }
 ```
 - POST post/:id/like/ 
@@ -312,7 +312,7 @@ response : { folder }
 ``` 
 - DELETE place/:id/cart/
 ```
-request : { authorization }
+request : { authorization, folder_id }
 response : {  }
 ``` 
 # Implementation Plan  
