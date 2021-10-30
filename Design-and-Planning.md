@@ -67,7 +67,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 * User can also write down additional information about the route such as location, days, and season recommendation
 * If a user clicks “create” button-> moves to `My Route Page`
 
-6. `My Route Edit Page` (/edit/:id)
+6. `My Route Edit Page` (post/:id/edit)
 * If a user clicks ‘search’ button -> a list of tourist attractions within the specific region pops up. 
   1) if a user clicks one of the places among the list -> it should be added directly to the list of “Places” section
   2) if a user clicks ‘cancel button’ -> no changes made
