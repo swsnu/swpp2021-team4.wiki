@@ -224,7 +224,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 
 ### 2. Redux Reducers
 
-
+<img width="780" alt="스크린샷 2021-10-30 오후 5 51 49" src="https://user-images.githubusercontent.com/53823950/139526673-f40dd754-6428-4d3b-b49c-8b9a5dcb5080.png">
 
 ### 3. Redux Action Creators
 
