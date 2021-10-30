@@ -118,7 +118,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 
 ### Frontend Design
 
-### Redux Action Creators
+## Redux Action Creators
 
 ### 1. User Action
 
@@ -141,8 +141,8 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
   - `POST('/signout/')`
   - signout
 
-- editUserInfo(authorization: (sessionId), image_url: string|null, userName: string, password: string)
-  - `PUT('/user/:id/')`
+- editUserInfo(authorization: (sessionId), user_id: number, profileImage: string, userName: string, password: string)
+  - `PUT('/user/:user_id/')`
   - edit user infomation
 
 ### 2. Post Action
@@ -161,9 +161,9 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
   
 <br>
 
-- editPost(authorization: (sessionId), post_id, postData)
+- editPost(authorization: (sessionId), post_id, post)
   - `PUT('post/:post_id/')`
-  - edit specific post with postData and save it to redux state 'currentPost'
+  - edit specific post with post and save it to redux state 'currentPost'
   
 <br>
 
@@ -173,11 +173,9 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 
 <br>
 
-- createPost(authorization: (sessionId), postData)
+- createPost(authorization: (sessionId), post)
   - `POST('post/)`
   - create new post with postData
-
-<br>
 
 - getFolderList(authorization: (sessionId), user_id: number)
   - `GET('/user/:user_id/folder/')`
@@ -185,9 +183,13 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
   
 <br>
 
-- createFolder(authorization: (sessionId), user_id: number, title: string, folder_id: string)
-  - `POST('user/:folder_id/folder')`
-  - create new folder with title input
+- getSpecificFolder(authorization: (sessionId), user_id: number, folder_id)
+  - `GET('user/:folder_id/folder/:folder_id')`
+  - get specific folder data
+
+- createFolder(authorization: (sessionId), user_id: number, folder_name: string, folder_id: string)
+  - `POST('user/:folder_id/folder/')`
+  - create new folder with `folder_name` input
   
 <br>
 
