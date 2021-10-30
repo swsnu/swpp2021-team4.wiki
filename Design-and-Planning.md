@@ -12,7 +12,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 -	Duplicate check for ‘ID and ‘email’
 -	If a user clicks ‘Sign up’ button -> moves to `Main Page`
 
-2. `Login Page` (/login)
+2. `Login Page` (/sign_in)
 -	Logging in with existing user account
 -	If a user clicks ‘Sign up’ button -> moves to `Sign up page`
 -	If a user clicks ‘Sign in’ button -> moves to `Main Page`
