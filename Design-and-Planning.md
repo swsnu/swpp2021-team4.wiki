@@ -215,7 +215,7 @@ response : { posts }
 request : { authorization, post }
 response : { post }
 ```
-Post includes all necessary fields.
+Post should include all necessary fields.
 - GET post/search/ 
 ```
 request : { keyword, filter }
