@@ -68,7 +68,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 * User can also write down additional information about the route such as location, days, and season recommendation
 * If a user clicks “create” button-> moves to `My Route Page`
 
-6. `My Route Edit Page` (post/:id/edit)
+7. `My Route Edit Page` (post/:id/edit)
 * If a user clicks ‘search’ button -> a list of tourist attractions within the specific region pops up. 
   1) if a user clicks one of the places among the list -> it should be added directly to the list of “Places” section
   2) if a user clicks ‘cancel button’ -> no changes made
@@ -82,21 +82,21 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 * User can also edit route information such as location, days, and season recommendation
 * If a user clicks “update” button-> moves to `My Route Page`
 
-7. `My Route Page` (/post/:id)
+8. `My Route Page` (/post/:id)
 * If a user clicks “share” button -> moves to `Post Detail page`
 * If a user clicks “Edit” button -> moves to `My Route Edit page`
 * If a user clicks “Delete” button -> a pop-up asking, “Are you sure?” appears
   1) If the user clicks “yes” -> moves to previous page
   2) When the user clicks “no” -> stay at the same page with no changes made
 
-8. `Post Detail Page` (/post/:id)
+9. `Post Detail Page` (/post/:id)
 * Contains number of likes and comments regarding the route
 * If a user clicks “Edit” button -> moves to `My Route Edit page`
 * If a user clicks “Delete” button -> a pop-up asking, “Are you sure?” appears
   1) If the user clicks “yes” -> moves to previous page
   2) If the user clicks “no” -> stay at the same page with no changes made
 
-9. `User Info Page` (/user_info/:id)
+10. `User Info Page` (/user_info/:id)
 * Contains profile information about the user
 * If the logged in user is same as the user in user page: 
     * If a user clicks “Edit My Profile” button -> moves to `Edit Profile page`
@@ -111,7 +111,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 * If the logged in user is different from the user in user page:    
     The route list the user shared with others should appear along with profile information. 
 
-9. `Edit Profile Page` (/edit_profile)
+11. `Edit Profile Page` (/edit_profile)
 -	A user can change ID/nickname/password
 -	If a user clicks ‘Confirm Change’ button -> moves to `UserInfo Page` with changes saved
 
