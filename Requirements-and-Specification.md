@@ -114,7 +114,7 @@ so that I can utilize Tripick service
 ~~~
 Given I am on ‘Main Page’ 
 Then I should be able to see service information of Tripick  
-
+~~~
 
 ### Main Page (search) 
 1. `Sprint 4`
