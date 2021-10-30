@@ -88,7 +88,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
   1) If the user clicks “yes” -> moves to previous page
   2) When the user clicks “no” -> stay at the same page with no changes made
 
-8. `Post Detail Page` (/post_detail/:id)
+8. `Post Detail Page` (/post/:id)
 * Contains number of likes and comments regarding the route
 * If a user clicks “Edit” button -> moves to `My Route Edit page`
 * If a user clicks “Delete” button -> a pop-up asking, “Are you sure?” appears
