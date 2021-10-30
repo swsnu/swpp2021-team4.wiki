@@ -457,7 +457,7 @@ Then I should be redirected to 'Edit Profile Page'
 
 
 ### Edit Profile Page 
-1. 
+1. `Sprint 3`
 ~~~ 
 As a user of Tripick, 
 I want to access “Edit My Profile” page 
