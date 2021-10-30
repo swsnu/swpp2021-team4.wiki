@@ -222,7 +222,11 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
     - onClickPathTransportation() - change path's transportation type. The kinds of Types are as follows: car, foot, bike and bus.
     - onClickDeleteDayButton() - remove clicked day and move the places belonging that day to places tab
 
-### 2. Redux Action Creators
+### 2. Redux Reducers
+
+
+
+### 3. Redux Action Creators
 
 ### (1) User Action
 
