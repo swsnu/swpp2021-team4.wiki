@@ -62,8 +62,8 @@ Moreover, *Tripick*’s detailed search filters suggest exact results that a use
 
 ## User Story
 
-### Main Page
-1. 
+### Main Page 
+1. `Sprint 3`
 ~~~
 As a user who is not familiar with planning a trip, 
 I want to sign up for Tripick 
@@ -83,7 +83,7 @@ Exception (1): Have an account with the email entered already
 Exception (2): Contains blank input, such as ‘ID’, ‘Password’ and ‘email’
 ~~~
 
-2. 
+2. `Sprint 3`
 ~~~ 
 As a user who already signed up for Tripick,    
 I want to sign in for Tripick    
@@ -103,8 +103,21 @@ Exception (1): Contains blank input, such as ‘ID’, ‘Password’
 Exception (2): ID and password do not match with any user information
 ~~~
 
+3. `Sprint 5`
+~~~ 
+As a user who is new to Tripick
+I want to read instruction for Tripick service
+so that I can utilize Tripick service
+~~~
+* Feature: show service info
+* Scenario: look at service information at main page
+~~~
+Given I am on ‘Main Page’ 
+Then I should be able to see service information of Tripick  
+
+
 ### Main Page (search) 
-1.
+1. `Sprint 4`
 ~~~ 
 As a user who has no idea how to plan his or her trip, 
 I want to search others’ travel routes 
@@ -121,8 +134,9 @@ And I should see main image of each route and basic information of travel routes
 ~~~
 
 
+
 ### Other's Detail Page 
-1. 
+1. `Sprint 3 & Sprint 4`
 ~~~ 
 As a user who searched routes other users have shared and got the results, 
 I want to go to route detail page 
@@ -134,13 +148,13 @@ so that I can see the routes more in detail.
 Given I am on ‘Main’ page
 When I press title or image of each route
 Then I should be redirected to the route detail page. 
-And I should be able to see basic information about corresponding route, including title, author, location, duration, season recommendation, and theme info. 
-And the page should contain the number of likes and comments regarding the route. 
-And the page should contain daily routes, specific places that consist of each route, transportation information between each place on the left section of the page.
-And the page should contain a map that marks route information and comments that other 	users wrote regarding the route on the right section of the page. 
+And I should be able to see basic information about corresponding route, including title, author, location, duration, season recommendation, and theme info. `Sprint 3`
+And the page should contain the number of likes and comments regarding the route. `Sprint 3`
+And the page should contain daily routes, specific places that consist of each route, transportation information between each place on the left section of the page.`Sprint 3`
+And the page should contain a map that marks route information `Sprint 4` and comments that other users wrote regarding the route on the right section of the page. `Sprint 3`
 ~~~
 
-2. 
+2. `Sprint 3`
 ~~~ 
 As a user who searched others’ routes and was fascinated by the route, 
 I want to add the route to my cart 
@@ -172,7 +186,7 @@ Then the route remains at my cart.
 ~~~
 
 
-3. 
+3. `Sprint 3`
 ~~~ 
 As a user not satisfied with the entire route but liked specific places that was a part of the route, 
 I want to add the specific place to my cart 
@@ -191,7 +205,7 @@ Then there should be a popup that I can select the folder in which the route wil
    Then folder selection popup will appear.
 ~~~
 
-4. 
+4. `Sprint 3`
 ~~~  
 As a traveler not knowing a lot about tourist attractions,  
 I want to know more about the place on the route detail page  
@@ -206,7 +220,7 @@ Then description and basic information about the place should appear
 ~~~
 
 ### My Route Create Page
-1. 
+1. `Sprint 3`
 ~~~ 
 As a user wanting to create a new route, 
 I want to create my route directly 
@@ -238,7 +252,7 @@ Then I should be able drag and drop the place from “Places” section and reco
 
 ~~~
 
-2.  
+2.  `Sprint 4`
 ~~~ 
 As a user who is curious about famous tourist attractions, 
 I want to search famous tourist attraction 
@@ -268,7 +282,7 @@ Then no changes should be made
 ~~~
 
 
-3.  
+3.  `Sprint 4`
 ~~~ 
 As a user planning a trip, 
 I want to add more places to my route or remove some places from my route 
@@ -295,7 +309,7 @@ Then the place should remain at the route
 
 
 ### My Route Page
-1. 
+1. `Sprint 3`
 ~~~ 
 As a user who already created a route, 
 I want to share my route with other people 
@@ -311,7 +325,7 @@ When I click “share” button
 Then I should be redirected to “Post Detail Page”. 
 ~~~
 
-2. 
+2. `Sprint 3`
 ~~~ 
 As a user who already created a route, 
 I want to edit my route 
@@ -328,7 +342,7 @@ Then I should be redirected to “My Route Edit Page”.
 ~~~
 
 
-3. 
+3. `Sprint 3`
 ~~~ 
 As a user who already created a route, 
 I want to delete my route 
@@ -351,7 +365,7 @@ Then I should stay at the same page with no changes made
 
 
 ### Post Detail Page
-1. 
+1. `Sprint 3`
 ~~~ 
 As a user who already shared the route with others, 
 I want to edit some information about my route 
@@ -368,7 +382,7 @@ When I click “edit” button
 Then I should be redirected to “My Route Edit Page”
 ~~~
 
-2. 
+2. `Sprint 3`
 ~~~ 
 As a user who already shared the route with others, 
 I want to delete the route 
@@ -392,7 +406,7 @@ Then no changes should be made
 
 
 ### User Info Page
-1. 
+1. `Sprint 3`
 ~~~ 
 As a user of Tripick, 
 I want to access “User Info Page” 
@@ -424,7 +438,7 @@ Then folders the user created should appear.
   Then routes I pressed ‘like’ button should appear
 ~~~
 
-2. 
+2. `Sprint 3`
 ~~~ 
 As a user of Tripick, 
 I want to access “Edit Profile Page” 
