@@ -118,7 +118,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 
 ### Frontend Design
 
-## Redux Action Creators
+### Redux Action Creators
 
 ### 1. User Action
 
