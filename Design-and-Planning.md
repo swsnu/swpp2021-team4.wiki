@@ -8,6 +8,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 ![model](https://user-images.githubusercontent.com/68706684/139522358-49c135e2-a55f-461d-93cf-2e775c597550.png)
 
 ### Views
+![image](https://user-images.githubusercontent.com/68706684/139522390-52e80796-8b39-48c5-a1ce-b7c7e83fb09b.png)
 
 1. `Sign Up Page` (/sign_up)
 -	Signing up a new user
