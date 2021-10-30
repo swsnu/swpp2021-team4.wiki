@@ -53,7 +53,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
      1) When the user clicks “yes” -> the route is deleted from the cart 
      2) When the user clicks “no” -> no changes 
 
-6. `My Route Create Page` (/create)
+6. `My Route Create Page` (/post/create)
 * If a user clicks ‘search’ button -> a list of tourist attractions within the specific region pops up. 
   1) if a user clicks one of the places among the list -> it should be added directly to the list of “Places” section
   2) if a user clicks ‘cancel button’ -> no changes made
