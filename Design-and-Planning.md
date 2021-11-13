@@ -1,5 +1,6 @@
 ### Revised Version
-Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version  
+Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
+REv. 1.1&nbsp;&nbsp;&nbsp;;2021-11-13&nbsp;&nbsp;&nbsp;Revised Version  
 
 # System Architecture
 ![System Architecture drawio](https://user-images.githubusercontent.com/68706684/139525721-844f2c94-a672-4177-a74c-57d31f1bdab9.png)
@@ -11,12 +12,12 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 ### Views
 ![image](https://user-images.githubusercontent.com/68706684/139522390-52e80796-8b39-48c5-a1ce-b7c7e83fb09b.png)
 
-1. `Sign Up Page` (/sign_up)
+1. `Sign Up Page` (**/signup**)
 -	Signing up a new user
 -	Duplicate check for ‘email’ and 'username'
 -	If a user clicks ‘Sign up’ button -> moves to `Main Page`
 
-2. `Sign In Page` (/sign_in)
+2. `Sign In Page` (**/signin**)
 -	Logging in with existing user account
 -	If a user clicks ‘Sign up’ button -> moves to `Sign up page`
 -	If a user clicks ‘Sign in’ button -> moves to `Main Page`
@@ -29,7 +30,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 - If a user clicks “Sign out” button -> user is logged out.
 -  If a user is not logged in, two buttons (“Sign Up”, “Sign in”) will show up
 - If a user clicks “Sign Up” button -> moves to `Sign Up` page
-- If a user clicks “Sign in” button -> moves to `Login` page
+- If a user clicks “Sign in” button -> **moves to `Sign in` page**
 
 4. `Main Page` (/main)
 *  If a user enters location, duration, season, travel theme and transportation and clicks ‘Search’ button, routes that match search input are shown. 
@@ -38,7 +39,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 
 5. `Other's Detail Page` (/post/:id)
 * Contains basic information about the route (author, location, days, season recommendation, theme) 
-* If a user clicks ‘author’ tab -> moves to `User Info` Page
+* **If a user clicks ‘author’ name** -> moves to `User Info` Page
 * Contains number of likes and comments regarding the route
 * Contains daily routes, specific places that consist of each route, transportation information between each place on the left section of the page.
 * Contains a map that marks route information
@@ -136,10 +137,10 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
    - onClickSearchButton() - call `GET 'place/search/'` api. Finds results that match search filters.
    - onChangeSearchForm(): change search filter(day, season, theme, transportation, location and keywords) inputs using useState hook
 1. **SearchResultList**
-2. **SignUp**
-   - onClickSignInButton() - call `POST 'user/login/'`. Login user with 'userInputs' argument
+2. **Signin**
+   - onClickSignInButton() - call **`POST 'user/signin/'`**. Login user with 'userInputs' argument
    - onChangeInputs()- change userInputs(with 'userEmail', 'userPassword' key) by using useState hook
-1. **SignUp**
+1. **Signup**
    - onClickSignUpButton() - call `POST 'user/signup/'` api. Signup user 'userInputs' argument then redirect to MainPage
    - onChangeInputs(): change userInputs(with 'userName', 'userPassword', checkUserPassword', 'userEmail' key) by using useState hook
 1. **PostDetail**
@@ -152,7 +153,8 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
    - onClickAddPlaceCartButton() 
    - when 'isFolderRemebered' bool is false, open FolderSelectModal with the place.id, author.id, fromPlace
    - when 'isFolderRemembered' bool is true, call `POST 'place/:id/cart/'` api. Add the place into users' likes
-   - onClickUserProfile() - redirects to UserInfoPage
+   - ~~onClickUserProfile() - redirects to UserInfoPage~~
+   - **implement the author name as a navlink into UserInfoPage**
    - onClickMapDayOption() - filters 'places' data inside the places that matches the user's selected day option
    - onClickEditPostButton() - if the author is currently logged user, it redirects to EditMyRoutePage
    - onClickDeletePostButton() - if the author is logged user, call `DELETE 'post/:id/'` api
@@ -172,6 +174,7 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
     - onClickUploadImageButton() - call `PUT 'user/:id/'` api. edit user's profile with 'profileImage' data
     - onClickEditSubmitButton() - call `PUT 'user/:id/'` api. edit user's profile with 'userInputs' data
     - onChangeInputs() - change userEmail and userName with the given input
+    - **onChangeFile() - change userProfile Image with the given input**
 3. **CreateEditPost**
     - onClickCompleteButton() - call `POST 'post/'`api to create new Post or call `PUT 'post/:id/'` to edit the original Post depending on from where user comes to this page. After calling api, user is redirected to the previous page
     - onChangePostInfoData() - change one of the fields in header section
@@ -183,13 +186,13 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
     - onClickLogo() - redirect to MainPage
     - onClickSignUpTab() - redirect to SignUpPage
     - onClickSignInTab() - redirect to SignInPage
-    - onClickSignOutTab() - call `POST 'user/logout/'` api. Logout the user.
+    - onClickSignOut~~Tab~~**Button**() - call `POST 'user/logout/'` api. Logout the user.
     - onClickSearchTab() - redirect to MainPage
     - onClickCreateRouteTab() - redirect to CreateEditPostPage
     - onClickMyPageTab() - redirect to UserInfoPage
     - onCheckLoggedIn() - check whether the user is logged in or not
 2. **PostItem**
-    - onClickPostItem()- redirect to PostDetailPage
+    - ~~onClickPostItem()- redirect to PostDetailPage~~ **navLink to the PostDetailPage**
 3. **ServiceInfo**
 4. **Footer**
 5. **Route**
@@ -247,19 +250,19 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version
 
 **[action]**
 
-- signup(email: string, username: string, password: string)
+- **signupAction**(email: string, username: string, password: string)
   - `POST('/signup/')`
   - create new user with email, username and password
 
-- signin(email: string, password: string)
+- **signinAction**(email: string, password: string)
   - `POST('/signin/')`
   - signin
 
-- signout(authorization: (sessionId), email: string, password: string)
+- **signoutAction**(authorization: (sessionId), email: string, password: string)
   - `POST('/signout/')`
   - signout
 
-- editUserInfo(authorization: (sessionId), user_id: number, profileImage: string, userName: string, password: string)
+- **editProfileAction**(authorization: (sessionId), user_id: number, profileImage: string, userName: string, password: string)
   - `PUT('/user/:user_id/')`
   - edit user infomation
 
