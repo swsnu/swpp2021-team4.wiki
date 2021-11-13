@@ -1,6 +1,6 @@
 ### Revised Version
 Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version <Br>
-Rev. 1.1&nbsp;&nbsp;&nbsp;;2021-11-13&nbsp;&nbsp;&nbsp;Revised Version  
+Rev. 1.1&nbsp;&nbsp;&nbsp;2021-11-13&nbsp;&nbsp;&nbsp;Revised Version  
 
 # System Architecture
 ![System Architecture drawio](https://user-images.githubusercontent.com/68706684/139525721-844f2c94-a672-4177-a74c-57d31f1bdab9.png)
