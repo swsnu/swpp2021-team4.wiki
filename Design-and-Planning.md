@@ -357,20 +357,23 @@ The frontend and the backend exchange parsed json data using Restful API describ
 | user/signin/          | X                | Sign in         | X                | X                            |
 | user/signout/         | X                | Sign out        | X                | X                            |
 | user/:id/             | Get user info    | X               | Edit user info   | X                            |
-| user/:id/folder/      | Get all folders  | Create folder   | X                | X                            |
-| user/:id/folder/:fid/ | Get a folder     | X               | Edit folder name | Delete folder and components |
+| user/:id/folder/      | Get all folders  | X   | X                | X                            |
+| user/:id/folder/new/      | X  | Create folder   | X                | X                            |
+| user/:id/folder/:fid/ | Get a folder     | X               | X | X |
+| user/:id/folder/:fid/edit/ | X     | X               | Edit folder name | X |
+| user/:id/folder/:fid/delete/ | X     | X               | X | Delete folder and components |
 | user/:id/like/        | Get liked posts  | X               | X                | X                            |
 | user/:id/share/       | Get shared posts | X               | X                | X                            |
 
 - POST user/signup/
 ```
 request : { email, password, username }
-response : { authorization }
+response : {  }
 ```
 - POST user/signin/
 ```
 request : { email, password }
-response : { authorization }
+response : { authorization, logged_user: { id, email, username, profile_image } }
 ```
 - POST user/signout/
 ```
@@ -380,23 +383,23 @@ response : { }
 - GET user/:id/
 ```
 request : { }
-response : { profileImage, username, email, password }
+response : { profileImage, username, email }
 ```
 - PUT user/:id/
 ```
-request : { authorization, profileImage, username, email, password }
-response : { profileImage, username, email, password }
+request : { authorization, profileImage, username, password }
+response : { profileImage, username, email }
 ```
 - GET user/:id/folder/
 ```
-request : { }
+request : { authentication }
 response : { folders }
 ```
 Folders only include *id, name,* and *posts* fields. Each post only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
-- POST user/:id/folder/
+- POST user/:id/folder/new/
 ```
 request : { authorization, folder_name }
-response : { folder }
+response : { folder: { id, name } }
 ```
 - GET user/:id/folder/:fid/
 ```
@@ -404,12 +407,12 @@ request : { authorization }
 response : { posts }
 ```
 Each post in posts only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
-- PUT user/:id/folder/:fid/
+- PUT user/:id/folder/:fid/edit/
 ```
 request : { authorization, folder_name }
-response : { folder }
+response : { folder: { id, name } }
 ```
-- DELETE user/:id/folder/:fid/
+- DELETE user/:id/folder/:fid/delete/
 ```
 request : { authorization }
 response : {  }
@@ -422,7 +425,7 @@ response : { liked_posts }
 Each post in liked_posts only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
 - GET user/:id/share/ 
 ```
-request : { authorization }
+request : {  }
 response : { shared_posts }
 ```
 Each post in shared_posts only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
@@ -552,37 +555,37 @@ There are a number of tasks for future sprints. However, some tasks need depende
 
 | URL                         | page                 | Feature                                                    | Days | Sprints | Person            | Challenge                                       |
 | --------------------------- | -------------------- | ---------------------------------------------------------- | ---- | ------- | ----------------- | ----------------------------------------------- |
-|                             | NavBar               | redirection                                                | 1    | 3       | jeonwoo           |                                                 |
+|                             | NavBar               | redirection                                                | 1    | 3       | jeongwoo          |                                                 |
 |                             | raw data             | raw data makeup                                            | 3    | 3       | nayoung, jeongwoo |                                                 |
 | /sign_up                    | SignUpPage           | user sign up                                               | 1    | 3       | nayoung, jeongwoo |                                                 |
 | /sign_in                    | SignInPage           | user sign in                                               | 1    | 3       | nayoung, jeongwoo |                                                 |
-| /main                       | MainPage             | search filter                                              | 3    | 4       | nayoung, jeongwoo |                                                 |
-|                             |                      | show search results                                        | 2    | 4       | nayoung, jeongwoo |                                                 |
+| /main                       | MainPage             | search filters, sort                                       | 3    | 4       | nayoung           |                                                 |
+|                             |                      | show search results                                        | 2    | 4       | mina              |                                                 |
 |                             |                      | show serviceInfo, footer                                   | 1    | 5       | jeongwoo          |                                                 |
-| /post/:id                   | PostDetailPage       | header, likes, comments                                    | 1    | 3       | yebin             |                                                 |
+| /post/:id                   | PostDetailPage       | header                                                     | 1    | 3       | yebin             |                                                 |
 |                             |                      | route render, place description&info toggle                | 1    | 3       | mina, yebin       | retrieving place information from kakao map api |
 |                             |                      | add place, post to cart                                    | 2    | 3       | mina, yebin       |                                                 |
-|                             |                      | select folder modal                                        | 2    | 3       | mina, yebin       |                                                 |
-|                             |                      | markups in map                                             | 1    | 3       | nayoung, yebin    |                                                 |
-|                             |                      | paths in map                                               | 2    | 4       | jeongwoo, yebin   | show path using kakaonavi api                   |
-|                             |                      | (if author is current logged in user) edit ,delete post    | 1    | 3       | mina, yebin       |                                                 |
-|                             |                      | share post                                                 | 1    | 3       | yebin             |                                                 |
-| /post/create /post/:id/edit | CreateEditDetailPage | header                                                     | 3    | 3       | nayoung, yebin    | upload image on S3                              |
-|                             |                      | add, show, delete places in cart                           | 2    | 3       | mina, jeongwoo    |                                                 |
-|                             |                      | search place, show search results                          | 2    | 4       | mina              | image by machine learning                       |
+|                             |                      | select folder modal                                        | 2    | 3       | yebin             |                                                 |
+|                             |                      | markups in map                                             | 1    | 4       | jeongwoo          |                                                 |
+|                             |                      | paths in map                                               | 2    | 4       | jeongwoo          | show path using kakaonavi api                   |
+|                             |                      | (if author is current logged in user) edit ,delete post    | 1    | 4       | nayoung           |                                                 |
+|                             |                      | likes, comments                                            | 2    | 4       | yebin             |                                                 |
+|                             |                      | share post                                                 | 1    | 4       | yebin             |                                                 |
+| /post/create /post/:id/edit | CreateEditDetailPage | header                                                     | 3    | 3       | yebin             |                                                 |
 |                             |                      | add, delete days                                           | 1    | 3       | jeongwoo          |                                                 |
-|                             |                      | markups in map                                             | 1    | 3       | nayoung           |                                                 |
-|                             |                      | paths in map                                               | 2    | 4       | jeongwoo, yebin   |                                                 |
-|                             |                      | paths calculation                                          | 1    | 3       | jeongwoo          |                                                 |
-|                             |                      | write and show place description&info                      | 3    | 3       | mina, yebin       |                                                 |
+|                             |                      | markups in map                                             | 1    | 4       | jeongwoo          |                                                 |
+|                             |                      | paths in map                                               | 2    | 4       | jeongwoo          |                                                 |
+|                             |                      | paths calculation                                          | 1    | 4       | jeongwoo          |                                                 |
+|                             |                      | write and show place description&info                      | 3    | 4       | jeongwoo          |                                                 |
 |                             |                      | drag and drop between My Routes&Places                     | 5    | 4       | jeongwoo, yebin   | drag and drop feature implementation            |
 |                             |                      | drag and drop between places in My Routes                  | 5    | 4       | jeongwoo, yebin   |                                                 |
-| /user_info/:id              | UserInfo Page        | sidebar                                                    | 1    | 3       | yebin             |                                                 |
-|                             |                      | show and delete Saved Routes, Place in cart, Route in cart | 1    | 3       | yebin, nayoung    |                                                 |
-|                             |                      | shared route, liked route                                  | 1    | 3       | yebin             |                                                 |
-|                             |                      | edit, delete folder                                        | 1    | 3       | yebin             |                                                 |
+|                             |                      | upload images on S3                                        | 3    | 5       | nayoung           | S3 settings on Django                           |
+| /user_info/:id              | UserInfo Page        | sidebar                                                    | 1    | 3       | mina              |                                                 |
+|                             |                      | shared route, liked route                                  | 1    | 3       | mina, nayoung     |                                                 |
+|                             |                      | edit folder                                                | 1    | 3       | nayoung           |                                                 |
+|                             |                      | show and delete Saved Routes, Place in cart, Route in cart | 1    | 4       | mina, nayoung     |                                                 |
+|                             |                      | delete folder                                              | 1    | 4       | nayoung           |                                                 |
 | /edit_profile               | Edit Profile Page    | edit profile image/username/password                       | 1    | 3       | nayoung, yebin    |                                                 |
-
 
 # Testing Plan   
 ### Unit Testing
