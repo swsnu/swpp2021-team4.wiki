@@ -584,126 +584,138 @@ response : { posts }
 ```
 Each post in shared_posts only includes *id, thumbnail_image, title, author_name, author_id, like_counts, comment_counts, location, days, season, theme, availableWithoutCar* and *created_at* fields.
 
+
 ### **Post**
-| API                    | GET                    | POST                   | PUT            | DELETE              |
-| ---------------------- | ---------------------- | ---------------------- | -------------- | ------------------- |
-| post/                  | Get all posts          | Create post            | X              | X                   |
-| post/search/           | Get post search result | X                      | X              | X                   |
-| post/:id/              | Get post information   | X                      | Edit post info | Delete post         |
-| post/:id/cart/         | X                      | Add post in cart       | X              | Remove post in Cart |
-| post/:id/like/         | X                      | Like post              | X              | Unlike post         |
-| post/:id/comment/      | Get comments on post   | Create comment on post | X              | X                   |
-| post/:id/comment/:cid/ | X                      | X                      | Edit comment   | Delete comment      |
+| API                           | GET                    | POST                   | PUT            | DELETE              |
+| ----------------------------- | ---------------------- | ---------------------- | -------------- | ------------------- |
+| post/                         | Get all posts          | X                      | X              | X                   |
+| post/search/                  | Get post search result | X                      | X              | X                   |
+| post/create/                  | X                      | Create post            | X              | X                   |
+| post/:post_id/                | Get post information   | X                      | X              | X                   |
+| post/:post_id/share/          | X                      | Share post             | X              | X                   |
+| post/:post_id/edit/           | X                      | X                      | Edit post info | Delete post         |
+| post/:post_id/cart/:fid/      | X                      | Add post in cart       | X              | Remove post in Cart |
+| post/:post_id/like/           | Like post              | X                      | X              | <u>**X**</u>                  |
+| post/:post_id/comment/        | Get comments on post   | X                      | X              | X                   |
+| post/:post_id/comment/create/ | X                      | Create comment on post | X              | X                   |
+| post/:post_id/comment/:cid/   | X                      | X                      | Edit comment   | Delete comment      |
 - GET post/  
 ```
 request : {  }
 response : { posts }
 ```
-- POST post/
+Each post includes *id, title, author_name, author_id, header_image, thumbnail_image, days, folder_id, is_shared, theme, comment, season, location* and *availableWithoutCar*. Each comment includes *content* and *comment*.
+- POST post/create/
 ```
-request : { authorization, post }
-response : { post }
+request : { authorization, title, header_image, thumbnail_image, days, folder_id, is_shared, theme, season, location, availableWithoutCar, places }
+response : { id, title, author_name, author_id, header_image, thumbnail_image, days, folder_id, is_shared, theme, season, location, availableWithoutCar, places }
 ```
-Post should include all necessary fields.
-- GET post/search/ 
+Each place in *places* should include all necessary fields.
+- POST post/search/ 
 ```
-request : { keyword, filter }
+request : { keyword, days, location, theme, season, transportation }
 response : { posts }
 ```
-Filters include *days, location, theme, season*, and *availablity without car*.
-Each post in liked_posts only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
-- GET post/:id/
+Each post in liked_posts only includes *id, thumbnail_image, title, author_name, author_id, like_count, comment_count,* and *is_shared* fields.
+- GET post/:post_id/
 ```
-request : { post }
-response : {  }
+request : {  }
+response : { id, title, author_name, author_id, days, is_shared, theme, comments, season, location, availableWithoutCar, folder_id, folder_name, places, like_counts, liked, created_at }
 ```
-- PUT post/:id/
-```
-request : { authorization, post }
-response : { post }
-```
-- DELETE post/:id/
+Each comment in *comments* should include *id, content, author_id, username, profile_image* and *created_at*.
+Each place in *places* should include all necessary fields.
+- POST post/:post_id/share/
 ```
 request : { authorization }
 response : {  }
 ```
-- POST post/:id/cart/
+- PUT post/:post_id/edit/
 ```
-request : { authorization, folder_id }
-response : { folder }
+request : { authorization, title, header_image, thumbnail_image, days, folder_id, is_share, theme, season, location, availableWithoutCar, places }
+response : { id, title, author_name, author_id, header_image, thumbnail_image, days, folder_name, folder_id, is_share, theme, season, location, availableWithoutCar, places }
 ```
-- DELETE post/:id/cart/
-```
-request : { authorization, folder_id }
-response : {  }
-```
-- POST post/:id/like/ 
+Each place in *places* should include all necessary fields.
+
+- DELETE post/:post_id/edit/
 ```
 request : { authorization }
 response : {  }
-```  
-- DELETE post/:id/like/
+```
+- POST post/:post_id/cart/:fid/
+```
+request : { authorization }
+response : { folder: { id, name } }
+```
+- DELETE post/:post_id/cart/:fid/
 ```
 request : { authorization }
 response : {  }
-```  
-- GET post/:id/comment/
+```
+- GET post/:post_id/like/ 
+```
+request : { authorization }
+response : { like_counts }
+``` 
+- GET post/:post_id/comment/
 ```
 request : {  }
 response : { comments }
 ```
-- POST post/:id/comment/
+Each comment includes *id, content, author_id, username, created_at* and *profile_image*.
+- POST post/:post_id/comment/create/
 ```
 request : { authorization, content }
-response : { comment }
+response : { id, content, username, created_at }
 ```
-- PUT post/:id/comment/:cid/ 
+- PUT post/:post_id/comment/:cid/ 
 ```
 request : { authorization, content }
-response : { comment }
+response : { id, post_id, content, username }
 ```
-- DELETE post/:id/comment/:cid/
+- DELETE post/:post_id/comment/:cid/
 ```
 request : { authorization }
 response : {  }
 ``` 
 
 ### **Place**
-| API             | GET            | POST              | PUT             | DELETE               |
-| --------------- | -------------- | ----------------- | --------------- | -------------------- |
-| place/          | X              | Create place      | X               | X                    |
-| place/:id/      | Get place info | X                 | Edit place info | Delete place         |
-| place/:id/cart/ | X              | Add place in cart | X               | Remove place in Cart |
+| API                       | GET            | POST              | PUT             | DELETE               |
+| ------------------------- | -------------- | ----------------- | --------------- | -------------------- |
+| place/                    | X              | Create place      | X               | X                    |
+| place/:place_id/          | Get place info | X                 | X               | X                    |
+| place/:place_id/edit/     | X              | X                 | Edit place info | Delete place         |
+| place/:place_id/cart/:fid | X              | Add place in cart | X               | Remove place in Cart |
 - POST place/
 ```
-request : { authorization, place }
-response : { place }
+request : { authorization, name, post_id, description, day, folder_id, latitude, longitude, homepage, phone_number, address, category }
+response : { id, name, post_id, description, day, folder_id, latitude, longitude, homepage, phone_number, address, category  }
 ``` 
-- GET place/:id/
+- GET place/:place_id/
 ```
 request : {  }
-response : { place }
+response : { id, name, post_id, description, day, folder_id, latitude, longitude, homepage, phone_number, address, category }
 ``` 
-- PUT place/:id/
+- PUT place/:place_id/edit/
 ```
-request : { authorization, place }
-response : { place }
+request : { authorization, description, day }
+response : { id, name, post_id, description, day, folder_id, latitude, longitude, homepage, phone_number, address, category }
 ``` 
-- DELETE place/:id/
+- DELETE place/:place_id/edit/
 ```
 request : { authorization }
 response : {  }
 ``` 
-- POST place/:id/cart/
+- POST place/:place_id/cart/:cid/
 ```
-request : { authorization, folder_id }
-response : { folder }
+request : { authorization }
+response : { folder : { id, name } }
 ``` 
-- DELETE place/:id/cart/
+- DELETE place/:place_id/cart/:cid/
 ```
-request : { authorization, folder_id }
+request : { authorization }
 response : {  }
 ``` 
+
 # Implementation Plan  
 There are a number of tasks for future sprints. However, some tasks need dependencies that have to be addressed before starting the tasks. For example, every model should be made first according to model design before writing Frontend components since there are several pages that should fetch model data. Additionally, our team will make raw data to test whether post detail page works as expected.   
 
