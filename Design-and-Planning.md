@@ -10,7 +10,7 @@ Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
 ![System Architecture drawio](https://user-images.githubusercontent.com/68706684/139525721-844f2c94-a672-4177-a74c-57d31f1bdab9.png)
 
 # Design Details 
-### Model
+### **<u>Model</u>**
 ![model drawio](https://user-images.githubusercontent.com/68706684/143674214-cd44f750-bada-4829-bbcd-ea978df6ad7d.png)
 
 ### Views
