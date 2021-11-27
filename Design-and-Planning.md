@@ -511,7 +511,7 @@ The frontend and the backend exchange parsed json data using Restful API describ
 | user/:id/folder/:fid/delete/ | X                         | X               | X                | Delete folder and components |
 | user/:id/like/               | Get liked posts           | X               | X                | X                            |
 | user/:id/share/              | Get shared posts          | X               | X                | X                            |
-| <u>**user/:id/posts/**</u>   | Get posts written by user | X               | X                | X                            |
+| <u>**user/:id/posts/**</u>   | <u>**Get posts written by user**</u> | <u>**X**</u>       | <u>**X**</u>       | <u>**X**</u>                            |
 
 - POST user/signup/
 ```
@@ -573,7 +573,7 @@ response : { liked_posts }
 Each post in liked_posts only includes *id, thumbnail_image, title, author, like_count, comment_count,* and *is_shared* fields.
 - GET user/:id/share/ 
 ```
-request : { authorization }
+request : { <u>**authorization**</u> }
 response : { shared_posts }
 ```
 Each post in shared_posts only includes *id, thumbnail_image, title, author, like_count, comment_count,* and *is_shared* fields.
@@ -582,7 +582,7 @@ Each post in shared_posts only includes *id, thumbnail_image, title, author, lik
 request : {  }
 response : { posts }
 ```
-Each post in shared_posts only includes *id, thumbnail_image, title, author_name, author_id, like_counts, comment_counts, location, days, season, theme, availableWithoutCar* and *created_at* fields.
+<u>**Each post in shared_posts only includes *id, thumbnail_image, title, author_name, author_id, like_counts, comment_counts, location, days, season, theme, availableWithoutCar* and *created_at* fields.**</u>
 
 
 ### **Post**
@@ -613,7 +613,7 @@ response : { id, title, author_name, author_id, header_image, thumbnail_image, d
 Each place in *places* should include all necessary fields.
 - POST post/search/ 
 ```
-request : { keyword, days, location, theme, season, transportation }
+request : { keyword, days, location, theme, season, <u>**transportation**</u> }
 response : { posts }
 ```
 Each post in liked_posts only includes *id, thumbnail_image, title, author_name, author_id, like_count, comment_count,* and *is_shared* fields.
