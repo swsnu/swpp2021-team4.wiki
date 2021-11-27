@@ -280,107 +280,220 @@ Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
 
 **[state]**
 
-- loggedUser: user Object(`{ id: int, email: string, username: string, pass, profile_image: string }`)
+- loggedUser: user Object(~~`{ id: int, email: string, username: string, pass, profile_image: string`~~ => <u>**`{ id: int, email: string, username: string, pass, profile_image: string, folders: [] }`**</u>)
 
 **[action]**
 
 - **signupAction**(email: string, username: string, password: string)
-  - `POST('/signup/')`
+  - `POST` ~~('/signup/')~~ <u>**(`/user/signup/`)**</u>
   - create new user with email, username and password
 
 - **signinAction**(email: string, password: string)
-  - `POST('/signin/')`
+  - `POST` ~~('/signin/')~~ <u>**(`/user/signin/`)**</u>
   - signin
 
 - **signoutAction**(authorization: (sessionId), email: string, password: string)
-  - `POST('/signout/')`
+  - `POST` ~~('/signout/')~~ <u>**(`/user/signout/`)**</u>
   - signout
 
 - **editProfileAction**(authorization: (sessionId), user_id: number, profileImage: string, userName: string, password: string)
-  - `PUT('/user/:user_id/')`
+  - `PUT` ~~('/user/:user_id/')~~ <u>**(`/user/${user_id}/edit/`)**</u>
   - edit user infomation
+
+- <u>**addFolderAction(authorization: (sessionId), user_id: number, folder_name: string)**</u>
+  - <u>**`POST` (`/user/${user_id}/folder/new/`)**</u>
+  - <u>**add new folder of certain user**</u>
+
+- <u>**editFolderAction(authorization: (sessionId), user_id: number, fid: string, formData: { folder_name: string })**</u>
+    - <u>**`PUT` (`/user/${user_id}/folder/${fid}/edit/`)**</u>
+    - <u>**edit folder name with given inputs**</u>
+
+- <u>**deleteFolderAction(authorization: (sessionId), user_id: number, fid: number)**</u>
+    - <u>**`DELETE` (`/user/${user_id}/folder/${fid}/delete/`)**</u>
+    - <u>**delete specific folder**</u>
 
 ### (2) Post Action
 
 **[state]**
 
-- currentPost: Post Object(`{title: string, author_id: number, header_img: string, days: number, folder_id: number, is_shared, theme, comment: [], season: string, location: object, availableWithOutCar: string}`)
+- ~~currentPost: Post Object(`{title: string, author_id: number, header_img: string, days: number, folder_id: number, is_shared, theme, comment: [], season: string, location: object, availableWithOutCar: string}`)~~
   
-- folderList: folder Object(`{id: number, title: string, routes: [], places: []}[]`)
+- ~~folderList: folder Object(`{id: number, title: string, routes: [], places: []}[]`)~~
+
+- <u>**posts: {id: number,
+  title: string,
+  author_name: string,
+  author_id: number,
+  folder_id: number,
+  folder_name: string,
+  days: number,
+  location: string,
+  header_image: string,
+  thumbnail_image: string,
+  theme: string,
+  season: string,
+  is_shared: boolean,
+  availableWithoutCar: boolean,
+  comments: CommentType[],
+  places: PlaceType[],
+  like_counts: number,
+  liked: boolean}[]**</u>
+
+- <u>**detailedPost: {id: number,
+  title: string,
+  author_name: string,
+  author_id: number,
+  folder_id: number,
+  folder_name: string,
+  days: number,
+  location: string,
+  header_image: string,
+  thumbnail_image: string,
+  theme: string,
+  season: string,
+  is_shared: boolean,
+  availableWithoutCar: boolean,
+  comments: CommentType[],
+  places: PlaceType[],
+  like_counts: number,
+  liked: boolean}**</u>
+
+- <u>**selectedFolder: {id: number, name: string}**</u>
+  
+- <u>**datedSorted: {id: number,
+  thumbnail_image: string,
+  title: string,
+  author_name: string,
+  author_id: number,
+  like_count: number,
+  comment_count: number,
+  is_shared: boolean}[]**</u>
+
+- <u>**search: {id: number,
+  thumbnail_image: string,
+  title: string,
+  author_name: string,
+  author_id: number,
+  like_count: number,
+  comment_count: number,
+  is_shared: boolean}[]**</u>
+
+- <u>**likeSorted: {id: number,
+  thumbnail_image: string,
+  title: string,
+  author_name: string,
+  author_id: number,
+  like_count: number,
+  comment_count: number,
+  is_shared: boolean}[]**</u>
 
 **[action]**
 
-- getPost(post_id)
-  - `GET('post/:post_id/')`
+- getPostAction(post_id)
+  - `GET('/post/:post_id/')`
   - get specific post data and save it to redux state 'currentPost'
   
 <br>
 
-- editPost(authorization: (sessionId), post_id, post)
-  - `PUT('post/:post_id/')`
-  - edit specific post with post and save it to redux state 'currentPost'
+- <u>**getPostsAction()**</u>
+  - <u>**`GET('/post/')`**</u>
+  - <u>**get all posts objects**</u>
+
+<br>
+
+- <u>**cartPostAction(postId: number, folderId: number)**</u>
+  - <u>**`GET` (`/post/${posdId}/cart/${folderId}/`)**</u>
+  - <u>**put given post to the cart**</u>
+
+<br>
+
+- <u>**createPostAction(formData: FormDataType)**</u>
+  - <u>**`POST('/post/create/')`**</u>
+  - <u>**create new post with given data**</u>
+  - <u>**FormDataType: {title: string, is_shared: boolean, header_image: string, days: string, theme: string, season: string, location: string, availableWithoutCar: boolean, folder_id: string, places: PlaceType}**</u>
+
+<br>
+
+- <u>**searchAction(searchForm: { keyword: string, season: string, location: string. days: string, theme: string, transportation: string })**</u>
+  - <u>**`POST ('/post/search/')`**</u>
+  - <u>**search other's posts with given filters**</u>
+
+<br>
+
+- <u>**getCommentsAction(postId: number)**</u>
+  - <u>**`GET` `(/post/${postId}/comment/)`**</u>
+  - <u>**get comment list of specific post**</u>
+
+<br>
+
+- ~~editPost(authorization: (sessionId), post_id, post)~~
+  - ~~`PUT('post/:post_id/')`~~
+  - ~~edit specific post with post and save it to redux state 'currentPost'~~
   
 <br>
 
-- deletePost(authorization: (sessionId), post_id)
-  - `DELELTE('post/:post_id/')`
-  - delete specific post
+- ~~deletePost(authorization: (sessionId), post_id)~~
+  - ~~`DELELTE('post/:post_id/')`~~
+  - ~~delete specific post~~
 
 <br>
 
-- createPost(authorization: (sessionId), post)
-  - `POST('post/)`
-  - create new post with postData
+- ~~createPost(authorization: (sessionId), post)~~
+  - ~~`POST('post/)`~~
+  - ~~create new post with postData~~
 
-- getFolderList(authorization: (sessionId), user_id: number)
-  - `GET('/user/:user_id/folder/')`
-  - get folder List. Each contain places or routes
+<br>
+
+- ~~getFolderList(authorization: (sessionId), user_id: number)~~
+  - ~~`GET('/user/:user_id/folder/')`~~
+  - ~~get folder List. Each contain places or routes~~
   
 <br>
 
-- getSpecificFolder(authorization: (sessionId), user_id: number, folder_id)
-  - `GET('user/:folder_id/folder/:folder_id')`
-  - get specific folder data
+- ~~getSpecificFolder(authorization: (sessionId), user_id: number, folder_id)~~
+  - ~~`GET('user/:folder_id/folder/:folder_id')`~~
+  - ~~get specific folder data~~
 
-- createFolder(authorization: (sessionId), user_id: number, folder_name: string, folder_id: string)
-  - `POST('user/:folder_id/folder/')`
-  - create new folder with `folder_name` input
+- ~~createFolder(authorization: (sessionId), user_id: number, folder_name: string, folder_id: string)~~
+  - ~~`POST('user/:folder_id/folder/')`~~
+  - ~~create new folder with `folder_name` input~~
   
 <br>
 
-- deleteFolder(authorization: (sessionId), user_id, folder_id)
-  - `DELETE('user/:user_id/folder/:folder_id/')`
-  - delete specific folder
+- ~~deleteFolder(authorization: (sessionId), user_id, folder_id)~~
+  - ~~`DELETE('user/:user_id/folder/:folder_id/')`~~
+  - ~~delete specific folder~~
   
 <br>
 
-- editFolder(authorization: (sessionId), user_id: number, folder_id: number, title: string)
-  - `PUT('user/:user_id/folder/:folder_id/')`
-  - edit specific folder's title with title input
+- ~~editFolder(authorization: (sessionId), user_id: number, folder_id: number, title: string)~~
+  - ~~`PUT('user/:user_id/folder/:folder_id/')`~~
+  - ~~edit specific folder's title with title input~~
   
 <br>
 
-- addPlaceToFolder(authorization: (sessionId), place_id: number, folder_id: number)
-  - `POST('place/:place_id/cart/')`
-  - add place to specific folder (folder_id is delivered into `POST` body)
+- ~~addPlaceToFolder(authorization: (sessionId), place_id: number, folder_id: number)~~
+  - ~~`POST('place/:place_id/cart/')`~~
+  - ~~add place to specific folder (folder_id is delivered into `POST` body)~~
   
 <br>
 
-- deletePlaceFromFolder(authorization: (sessionId), place_id: number, folder_id: number)
-  - `DELETE('place/:place_id/cart/')`
-  - delete place from specific folder (folder_id is delivered into `DELETE`, body)
+- ~~deletePlaceFromFolder(authorization: (sessionId), place_id: number, folder_id: number)~~
+  - ~~`DELETE('place/:place_id/cart/')`~~
+  - ~~delete place from specific folder (folder_id is delivered into `DELETE`, body)~~
   
 <br>
 
-- addPostToFolder(authorization: (sessionId), post_id: number, folder_id: number)
-  - `POST('place/:post_id/cart/')`
-  - add post to specific folder (folder_id is delivered into `POST` body)
+- ~~addPostToFolder(authorization: (sessionId), post_id: number, folder_id: number)~~
+  - ~~`POST('place/:post_id/cart/')`~~
+  - ~~add post to specific folder (folder_id is delivered into `POST` body)~~
   
 <br>
 
-- deletePostFromFolder(authorization: (sessionId), post_id: number, folder_id: number)
-  - `DELETE('place/:post_id/cart/')`
-  - delete post from specific folder (folder_id is delivered into `DELETE`, body)
+- ~~deletePostFromFolder(authorization: (sessionId), post_id: number, folder_id: number)~~
+  - ~~`DELETE('place/:post_id/cart/')`~~
+  - ~~delete post from specific folder (folder_id is delivered into `DELETE`, body)~~
+
 
 ### Backend Design
 The frontend and the backend exchange parsed json data using Restful API described below. Objects on json data inlcude all the fields if there is not any other statement.
