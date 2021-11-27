@@ -1,6 +1,10 @@
 ### Revised Version
 Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version <Br>
-Rev. 1.1&nbsp;&nbsp;&nbsp;2021-11-13&nbsp;&nbsp;&nbsp;Revised Version  
+Rev. 1.1&nbsp;&nbsp;&nbsp;2021-11-13&nbsp;&nbsp;&nbsp;Revised Version  <Br>
+Rev. 1.2&nbsp;&nbsp;&nbsp;2021-11-27&nbsp;&nbsp;&nbsp;Revised Version <Br>
+
+### Notice
+Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
 
 # System Architecture
 ![System Architecture drawio](https://user-images.githubusercontent.com/68706684/139525721-844f2c94-a672-4177-a74c-57d31f1bdab9.png)
@@ -39,7 +43,7 @@ Rev. 1.1&nbsp;&nbsp;&nbsp;2021-11-13&nbsp;&nbsp;&nbsp;Revised Version
 
 5. `Other's Detail Page` (/post/:id)
 * Contains basic information about the route (author, location, days, season recommendation, theme) 
-* **If a user clicks ‘author’ name** -> moves to `User Info` Page
+* If a user clicks ‘author’ name** -> moves to `User Info` Page
 * Contains number of likes and comments regarding the route
 * Contains daily routes, specific places that consist of each route, transportation information between each place on the left section of the page.
 * Contains a map that marks route information
@@ -153,19 +157,18 @@ Rev. 1.1&nbsp;&nbsp;&nbsp;2021-11-13&nbsp;&nbsp;&nbsp;Revised Version
    - onClickAddPlaceCartButton() 
    - when 'isFolderRemebered' bool is false, open FolderSelectModal with the place.id, author.id, fromPlace
    - when 'isFolderRemembered' bool is true, call `POST 'place/:id/cart/'` api. Add the place into users' likes
-   - ~~onClickUserProfile() - redirects to UserInfoPage~~
-   - **implement the author name as a navlink into UserInfoPage**
+   - implement the author name as a navlink into UserInfoPage
    - onClickMapDayOption() - filters 'places' data inside the places that matches the user's selected day option
    - onClickEditPostButton() - if the author is currently logged user, it redirects to EditMyRoutePage
    - onClickDeletePostButton() - if the author is logged user, call `DELETE 'post/:id/'` api
-1. **FolderSelectModal**
+1. ~~**FolderSelectModal**~~ => **<u>SelectFolderModal<u>**
    - onClickAddFolder() - call `POST 'user/:id/folder/'` api. Create a new folder with 'folderName' argument
    - onClickCloseModal() - close the Modal
    - onClickFolderSelectButton()
    -  when 'fromPlace' is true, call `POST 'place/:id/cart/'`. add the place into users' cart
    - when 'fromPlace' is false, call `POST 'post/:id/cart/'`. add the post into user's cart and execute onClickMoveCreatePage()
    - onClickMoveCreatePage() - redirects to CreateEditRoutePage
-1. **CommentContainer**
+1. ~~**CommentContainer**~~ => **<u>Changed into Inline components in PostDetail.tsx</u>**
    - onClickCommentCreateButton() - call `POST 'post/:id/comment/'`. Create new comment into the post
    - onClickCommentDeleteButton() - when the author is currently logged in user, call `DELETE 'post/:id/comment/:cid/'`. Delete the user's comment into the post
    - onClickCommentEditButton() - when the author is currently logged in user, call `PUT 'post/:id/comment/:cid/'`. Edit the user's comment into the post with 'newComment' data
@@ -174,11 +177,19 @@ Rev. 1.1&nbsp;&nbsp;&nbsp;2021-11-13&nbsp;&nbsp;&nbsp;Revised Version
     - onClickUploadImageButton() - call `PUT 'user/:id/'` api. edit user's profile with 'profileImage' data
     - onClickEditSubmitButton() - call `PUT 'user/:id/'` api. edit user's profile with 'userInputs' data
     - onChangeInputs() - change userEmail and userName with the given input
-    - **onChangeFile() - change userProfile Image with the given input**
+    - onChangeFile() - change userProfile Image with the given input
 3. **CreateEditPost**
     - onClickCompleteButton() - call `POST 'post/'`api to create new Post or call `PUT 'post/:id/'` to edit the original Post depending on from where user comes to this page. After calling api, user is redirected to the previous page
     - onChangePostInfoData() - change one of the fields in header section
     - onClickToggleTabButton() - change type of left-most tab between 'search' and 'place'
+1. **<u>MyPage</u>**
+    - **<u>onEditProfile() - change 'isSubmitted' state into true</u>**
+    - **<u>onChangeEditFolder() - change folder name according to the user inputs</u>**
+    - **<u>onEditFolder() - call editFolderAction dispatch function & edit folder name</u>**
+    - **<u>onDeleteFolder() - call deleteFolderAction dispatch function & delete selected folder</u>**
+    - **<u>onClickFolder() - render all the posts and places that user added on the selected folder</u>**
+    - **<u>onClickLike() - render all the posts that user liked</u>**
+    - **<u>onClickShare() - render all the posts that user shared</u>**
 
 ### Components
 
@@ -186,21 +197,21 @@ Rev. 1.1&nbsp;&nbsp;&nbsp;2021-11-13&nbsp;&nbsp;&nbsp;Revised Version
     - onClickLogo() - redirect to MainPage
     - onClickSignUpTab() - redirect to SignUpPage
     - onClickSignInTab() - redirect to SignInPage
-    - onClickSignOut~~Tab~~**Button**() - call `POST 'user/logout/'` api. Logout the user.
+    - onClickSignOutButton() - call `POST 'user/logout/'` api. Logout the user.
     - onClickSearchTab() - redirect to MainPage
     - onClickCreateRouteTab() - redirect to CreateEditPostPage
     - onClickMyPageTab() - redirect to UserInfoPage
     - onCheckLoggedIn() - check whether the user is logged in or not
 2. **PostItem**
-    - ~~onClickPostItem()- redirect to PostDetailPage~~ **navLink to the PostDetailPage**
+    - navLink to the PostDetailPage
 3. **ServiceInfo**
 4. **Footer**
-5. **Route**
+5. **~~Route~~** ⇒ **<u>changed to inline components</u>**
 6. **Place**
     - onClickDescription(): expand description section of specific place and also show place informations like address and contact.
     - onChangeDescription(): change the value of description as user input
-7. **DistanceTime**
-8. **Comment**
+7. **~~DistanceTime~~** **<u>⇒ changed name to Path</u>**
+8. **~~Comment~~** **<u>⇒ changed to inline components</u>**
 9. **Map**
     - onClickDropdownButton() - show the list of days. the list contains 'total' option
     - onClickDay() - change selectedDay state as select day. The map only shows markers of place belonging to that day
@@ -208,9 +219,9 @@ Rev. 1.1&nbsp;&nbsp;&nbsp;2021-11-13&nbsp;&nbsp;&nbsp;Revised Version
         ***Create/Edit page only**
 
 - onClickPlace() - if selectedDay state is 'total' and certain place is clicked, the markers belonging to same day with selected one are highlighted. And the 'currentTabDay' state of 'MyRoute' component is also changed
-1. **Profile**
+10. **~~Profile~~** **<u>⇒ changed to inline components</u>**
     - onClickEditProfileButton() - redirect to EditProfileInfoPage
-2. **MyProfileTabs**
+11. **~~MyProfileTabs~~** **<u>⇒ turn component into EditProfile container</u>**
     - onClickFolderTitle() - call `GET 'user/:id/folder/'` api. Render all posts that the user made.
     - onClickFolder() -  call `GET 'user/:id/folder/'` api. Render all the folders that the user made.
     - onClickLikedPosts() - call `GET 'user/:id/like/'` api. Render all the posts that the user liked.
@@ -220,20 +231,43 @@ Rev. 1.1&nbsp;&nbsp;&nbsp;2021-11-13&nbsp;&nbsp;&nbsp;Revised Version
     - onClickDeleteFolder() - call `DELETE 'user/:id/folder/:fid'` api. Delete the folder
     - onClickRemovePlaceCart() - call `DELETE 'place/:id/cart/'` api. Remove places in cart
     - onClickRemovePostCart() - call. `DELETE 'post/:id/cart/'` api. Remove posts in cart
-3. **OtherProfileTabs**
+12. **~~OtherProfileTabs~~** **<u>⇒ turn component into EditProfile container</u>**
     - onClickPostTitle(): redirect to PostDetailPage
-4. **SearchTab**
+13. **~~SearchTab~~** **<u>⇒ turn component into Search container</u>**
     - onChangeSearchQuery() - save changed search query text to 'searchQuery' state
     - onClickSearchButton() - call `GET 'place/search/'` api to get search results based on search query
     - onClickAddtoCartButton() - call `POST 'place/:id/cart/'` api to add specific place into current folder and to use it in 'place' tab
-5. **MyPlaceList**
+14. **~~MyPlaceList~~** **<u>⇒ combined with Place component</u>**
     - onDragPlace() - drag clicked place inside create/edit page. If user drops the place inside route section, the order of the route rearranged depending on where user drops. If user drops the place inside places tab section, the place removed from route and add to place tab(cart)
-6. **MyRoutes**
+15. **~~MyRoutes~~** **<u>⇒ divided into MyRoutesSection component and CreateEditPost container</u>**
     - onClickDayButton() - change current route tab as clicked day's route
     - onClickAddDayButton() - add one more day
     - onDragPlace() - drag clicked place inside create/edit page. If user drops the place inside route section, the order of the route rearranged depending on where user drops. If user drops the place inside places tab section, the place removed from route and add to place tab(cart).
     - onClickPathTransportation() - change path's transportation type. The kinds of Types are as follows: car, foot, bike and bus.
     - onClickDeleteDayButton() - remove clicked day and move the places belonging that day to places tab
+16. **<u>CreateEditHeader</u>**
+    
+    **<u>= header component which is used for CreateEditPost page</u>**
+    
+17. **<u>CreatePlaceCard</u>**
+    
+    **<u>= place card extracted from CreateEditPost page which supports drag and drop action</u>**
+    
+18. **<u>FolderList</u>**
+    
+    **<u>= lists of folders for request.user</u>**
+    
+19. **<u>PlaceItem</u>**
+    
+    **<u>= card item rendered from UserInfo page</u>**
+    
+20. **<u>PlaceSearchSection</u>**
+    
+    **<u>= search results for each place from KAKAO map api</u>**
+    
+21. **<u>PostHeader</u>**
+    
+    **<u>= header component which is used for PostDetail page</u>**
 
 ### 3. Redux Reducers
 
