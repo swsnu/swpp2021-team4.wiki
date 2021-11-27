@@ -497,20 +497,21 @@ Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
 
 ### Backend Design
 The frontend and the backend exchange parsed json data using Restful API described below. Objects on json data inlcude all the fields if there is not any other statement.
-### **User**
-| API                   | GET              | POST            | PUT              | DELETE                       |
-| --------------------- | ---------------- | --------------- | ---------------- | ---------------------------- |
-| user/signup/          | X                | Create new user | X                | X                            |
-| user/signin/          | X                | Sign in         | X                | X                            |
-| user/signout/         | X                | Sign out        | X                | X                            |
-| user/:id/             | Get user info    | X               | Edit user info   | X                            |
-| user/:id/folder/      | Get all folders  | X   | X                | X                            |
-| user/:id/folder/new/      | X  | Create folder   | X                | X                            |
-| user/:id/folder/:fid/ | Get a folder     | X               | X | X |
-| user/:id/folder/:fid/edit/ | X     | X               | Edit folder name | X |
-| user/:id/folder/:fid/delete/ | X     | X               | X | Delete folder and components |
-| user/:id/like/        | Get liked posts  | X               | X                | X                            |
-| user/:id/share/       | Get shared posts | X               | X                | X                            |
+### **<u>User</u>**
+| API                          | GET                       | POST            | PUT              | DELETE                       |
+| ---------------------------- | ------------------------- | --------------- | ---------------- | ---------------------------- |
+| user/signup/                 | X                         | Create new user | X                | X                            |
+| user/signin/                 | X                         | Sign in         | X                | X                            |
+| user/signout/                | X                         | Sign out        | X                | X                            |
+| user/:id/                    | Get user info             | X               | Edit user info   | X                            |
+| user/:id/folder/             | Get all folders           | X               | X                | X                            |
+| user/:id/folder/new/         | X                         | Create folder   | X                | X                            |
+| user/:id/folder/:fid/        | Get a folder              | X               | X                | X                            |
+| user/:id/folder/:fid/edit/   | X                         | X               | Edit folder name | X                            |
+| user/:id/folder/:fid/delete/ | X                         | X               | X                | Delete folder and components |
+| user/:id/like/               | Get liked posts           | X               | X                | X                            |
+| user/:id/share/              | Get shared posts          | X               | X                | X                            |
+| <u>**user/:id/posts/**</u>   | Get posts written by user | X               | X                | X                            |
 
 - POST user/signup/
 ```
@@ -520,7 +521,7 @@ response : {  }
 - POST user/signin/
 ```
 request : { email, password }
-response : { authorization, logged_user: { id, email, username, profile_image } }
+response : { authorization, logged_user: { id, email, username, profile_image, folders : { id, name } } }
 ```
 - POST user/signout/
 ```
@@ -530,19 +531,19 @@ response : { }
 - GET user/:id/
 ```
 request : { }
-response : { profileImage, username, email }
+response : { id, email, username, profile_image, folders : { id, name } }
 ```
 - PUT user/:id/
 ```
-request : { authorization, profileImage, username, password }
-response : { profileImage, username, email }
+request : { authorization, profile_image, username, password }
+response : { id, email, username, profile_image, folders : { id, name } }
 ```
 - GET user/:id/folder/
 ```
 request : { authentication }
-response : { folders }
+response : { id, name, posts }
 ```
-Folders only include *id, name,* and *posts* fields. Each post only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
+Each post only includes *id, thumbnail_image, title, author, like_count, comment_count,* and *is_shared* fields.
 - POST user/:id/folder/new/
 ```
 request : { authorization, folder_name }
@@ -551,9 +552,9 @@ response : { folder: { id, name } }
 - GET user/:id/folder/:fid/
 ```
 request : { authorization }
-response : { posts }
+response : { my_posts, posts, places }
 ```
-Each post in posts only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
+Each post in my_posts, posts only includes *id, thumbnail_image, title, author, like_count, comment_count,* and *is_shared* fields. Each place includes *id, name,* and *description*.
 - PUT user/:id/folder/:fid/edit/
 ```
 request : { authorization, folder_name }
@@ -569,13 +570,19 @@ response : {  }
 request : { authorization }
 response : { liked_posts }
 ```
-Each post in liked_posts only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
+Each post in liked_posts only includes *id, thumbnail_image, title, author, like_count, comment_count,* and *is_shared* fields.
 - GET user/:id/share/ 
 ```
-request : {  }
+request : { authorization }
 response : { shared_posts }
 ```
-Each post in shared_posts only includes *id, thumbnail, title, author, like_count, comment_count,* and *is_shared* fields.
+Each post in shared_posts only includes *id, thumbnail_image, title, author, like_count, comment_count,* and *is_shared* fields.
+- <u>**GET user/:id/posts/**</u>
+```
+request : {  }
+response : { posts }
+```
+Each post in shared_posts only includes *id, thumbnail_image, title, author_name, author_id, like_counts, comment_counts, location, days, season, theme, availableWithoutCar* and *created_at* fields.
 
 ### **Post**
 | API                    | GET                    | POST                   | PUT            | DELETE              |
