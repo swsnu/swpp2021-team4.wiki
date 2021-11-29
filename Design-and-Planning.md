@@ -582,7 +582,7 @@ Each post in shared_posts only includes *id, thumbnail_image, title, author, lik
 request : {  }
 response : { posts }
 ```
-<u>**Each post in shared_posts only includes *id, thumbnail_image, title, author_name, author_id, like_counts, comment_counts, location, days, season, theme, availableWithoutCar* and *created_at* fields.**</u>
+<u>**Each post in shared_posts only includes *id, thumbnail_image, title, author_name, author_id, <u>**is_shared,**</u> like_counts, comment_counts, location, days, season, theme, availableWithoutCar* and *created_at* fields.**</u>
 
 
 ### **Post**
@@ -592,10 +592,10 @@ response : { posts }
 | post/search/                  | Get post search result | X                      | X              | X                   |
 | post/create/                  | X                      | Create post            | X              | X                   |
 | post/:post_id/                | Get post information   | X                      | X              | X                   |
-| post/:post_id/share/          | X                      | Share post             | X              | X                   |
+| post/:post_id/share/          | <u>**Share post**</u>  | <u>**X**</u>           | X              | X                   |
 | post/:post_id/edit/           | X                      | X                      | Edit post info | Delete post         |
 | post/:post_id/cart/:fid/      | X                      | Add post in cart       | X              | Remove post in Cart |
-| post/:post_id/like/           | Like post              | X                      | X              | <u>**X**</u>                  |
+| post/:post_id/like/           | Like post              | X                      | X              | <u>**X**</u>        |
 | post/:post_id/comment/        | Get comments on post   | X                      | X              | X                   |
 | post/:post_id/comment/create/ | X                      | Create comment on post | X              | X                   |
 | post/:post_id/comment/:cid/   | X                      | X                      | Edit comment   | Delete comment      |
@@ -624,7 +624,7 @@ response : { id, title, author_name, author_id, days, is_shared, theme, comments
 ```
 Each comment in *comments* should include *id, content, author_id, username, profile_image* and *created_at*.
 Each place in *places* should include all necessary fields.
-- POST post/:post_id/share/
+- <u>**GET**</u> post/:post_id/share/
 ```
 request : { authorization }
 response : {  }
