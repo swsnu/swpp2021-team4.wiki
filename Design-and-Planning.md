@@ -2,6 +2,7 @@
 Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version <Br>
 Rev. 1.1&nbsp;&nbsp;&nbsp;2021-11-13&nbsp;&nbsp;&nbsp;Revised Version  <Br>
 Rev. 1.2&nbsp;&nbsp;&nbsp;2021-11-27&nbsp;&nbsp;&nbsp;Revised Version <Br>
+Rev. 1.3&nbsp;&nbsp;&nbsp;2021-12-11&nbsp;&nbsp;&nbsp;Revised Version <Br>
 
 ### Notice
 Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
@@ -161,38 +162,44 @@ Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
    - onClickMapDayOption() - filters 'places' data inside the places that matches the user's selected day option
    - onClickEditPostButton() - if the author is currently logged user, it redirects to EditMyRoutePage
    - onClickDeletePostButton() - if the author is logged user, call `DELETE 'post/:id/'` api
-1. ~~**FolderSelectModal**~~ => **<u>SelectFolderModal<u>**
+   - onClickCommentCreateButton() - call `POST 'post/:id/comment/'`. Create new comment into the post
+   - onClickCommentDeleteButton() - when the author is currently logged in user, call `DELETE 'post/:id/comment/:cid/'`. Delete the user's comment into the post
+   - onClickCommentEditButton() - when the author is currently logged in user, call `PUT 'post/:id/comment/:cid/'`. Edit the user's comment into the post with 'newComment' data
+2. SelectFolderModal
    - onClickAddFolder() - call `POST 'user/:id/folder/'` api. Create a new folder with 'folderName' argument
    - onClickCloseModal() - close the Modal
    - onClickFolderSelectButton()
    -  when 'fromPlace' is true, call `POST 'place/:id/cart/'`. add the place into users' cart
    - when 'fromPlace' is false, call `POST 'post/:id/cart/'`. add the post into user's cart and execute onClickMoveCreatePage()
    - onClickMoveCreatePage() - redirects to CreateEditRoutePage
-1. ~~**CommentContainer**~~ => **<u>Changed into Inline components in PostDetail.tsx</u>**
-   - onClickCommentCreateButton() - call `POST 'post/:id/comment/'`. Create new comment into the post
-   - onClickCommentDeleteButton() - when the author is currently logged in user, call `DELETE 'post/:id/comment/:cid/'`. Delete the user's comment into the post
-   - onClickCommentEditButton() - when the author is currently logged in user, call `PUT 'post/:id/comment/:cid/'`. Edit the user's comment into the post with 'newComment' data
-1. **UserInfo**
-2. **EditProfile**
+3. **UserInfo**
+4. **EditProfile**
     - onClickUploadImageButton() - call `PUT 'user/:id/'` api. edit user's profile with 'profileImage' data
     - onClickEditSubmitButton() - call `PUT 'user/:id/'` api. edit user's profile with 'userInputs' data
     - onChangeInputs() - change userEmail and userName with the given input
     - onChangeFile() - change userProfile Image with the given input
-3. **CreateEditPost**
+5. **CreateEditPost**
     - onClickCompleteButton() - call `POST 'post/'`api to create new Post or call `PUT 'post/:id/'` to edit the original Post depending on from where user comes to this page. After calling api, user is redirected to the previous page
     - onChangePostInfoData() - change one of the fields in header section
     - onClickToggleTabButton() - change type of left-most tab between 'search' and 'place'
-1. **<u>MyPage</u>**
-    - **<u>onEditProfile() - change 'isSubmitted' state into true</u>**
-    - **<u>onChangeEditFolder() - change folder name according to the user inputs</u>**
-    - **<u>onEditFolder() - call editFolderAction dispatch function & edit folder name</u>**
-    - **<u>onDeleteFolder() - call deleteFolderAction dispatch function & delete selected folder</u>**
-    - **<u>onClickFolder() - render all the posts and places that user added on the selected folder</u>**
-    - **<u>onClickLike() - render all the posts that user liked</u>**
-    - **<u>onClickShare() - render all the posts that user shared</u>**
+    - onClickDayButton() - change current route tab as clicked day's route
+    - onClickAddDayButton() - add one more day
+    - onClickPathTransportation() - change path's transportation type. The kinds of Types are as follows: car, foot, bike and bus.
+    - onClickDeleteDayButton() - remove clicked day and move the places belonging that day to places tab
+6. **MyPage**
+    - onEditProfile() - change 'isSubmitted' state into true
+    - onChangeEditFolder() - change folder name according to the user inputs
+    - onEditFolder() - call editFolderAction dispatch function & edit folder name
+    - onDeleteFolder() - call deleteFolderAction dispatch function & delete selected folder
+    - onClickFolder() - call `GET 'user/:id/folder/:fid/'` api. render all the posts and places that user added on the selected folder
+    - onClickLike() - call `GET 'user/:id/like/'` api. Render all the posts that user liked
+    - onClickShare() - call `GET 'user/:id/share/'` api. Render all the posts that user shared
+    - **<u>onClickUncartPlaceCart() - call `DELETE 'place/:id/cart/'` api. Remove places in cart</u>**
+    - **<u>onClickUncartPostCart() - call. `DELETE 'post/:id/cart/'` api. Remove posts in cart</u>**
 
 ### Components
 
+1. **BasicUserInfo**
 1. **NavBar**
     - onClickLogo() - redirect to MainPage
     - onClickSignUpTab() - redirect to SignUpPage
@@ -202,76 +209,39 @@ Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
     - onClickCreateRouteTab() - redirect to CreateEditPostPage
     - onClickMyPageTab() - redirect to UserInfoPage
     - onCheckLoggedIn() - check whether the user is logged in or not
-2. **PostItem**
-    - navLink to the PostDetailPage
-3. **ServiceInfo**
-4. **Footer**
-5. **~~Route~~** ⇒ **<u>changed to inline components</u>**
-6. **Place**
+
+5.  **FolderList**
+6. **Footer**
+7. **Place**
     - onClickDescription(): expand description section of specific place and also show place informations like address and contact.
     - onChangeDescription(): change the value of description as user input
-7. **~~DistanceTime~~** **<u>⇒ changed name to Path</u>**
-8. **~~Comment~~** **<u>⇒ changed to inline components</u>**
+    - onDragPlace() - drag clicked place inside create/edit page. If user drops the place inside route section, the order of the route rearranged depending on where user drops. If user drops the place inside places tab section, the place removed from route and add to place tab(cart)
+8. **Path**
 9. **Map**
     - onClickDropdownButton() - show the list of days. the list contains 'total' option
     - onClickDay() - change selectedDay state as select day. The map only shows markers of place belonging to that day
 
         ***Create/Edit page only**
 
-- onClickPlace() - if selectedDay state is 'total' and certain place is clicked, the markers belonging to same day with selected one are highlighted. And the 'currentTabDay' state of 'MyRoute' component is also changed
-10. **~~Profile~~** **<u>⇒ changed to inline components</u>**
-    - onClickEditProfileButton() - redirect to EditProfileInfoPage
-11. **~~MyProfileTabs~~** **<u>⇒ turn component into EditProfile container</u>**
-    - onClickFolderTitle() - call `GET 'user/:id/folder/'` api. Render all posts that the user made.
-    - onClickFolder() -  call `GET 'user/:id/folder/'` api. Render all the folders that the user made.
-    - onClickLikedPosts() - call `GET 'user/:id/like/'` api. Render all the posts that the user liked.
-    - onClickSharedPosts() -  call `GET 'user/:id/share/'` api. Render all the posts that the user shared.
-    - onClickPostTitle() -  redirect to PostDetailPage
-    - onClickEditFolder() -  call `PUT user/:id/folder/:fid/'` api. Edit folder name with 'folderName' argument
-    - onClickDeleteFolder() - call `DELETE 'user/:id/folder/:fid'` api. Delete the folder
-    - onClickRemovePlaceCart() - call `DELETE 'place/:id/cart/'` api. Remove places in cart
-    - onClickRemovePostCart() - call. `DELETE 'post/:id/cart/'` api. Remove posts in cart
-12. **~~OtherProfileTabs~~** **<u>⇒ turn component into EditProfile container</u>**
-    - onClickPostTitle(): redirect to PostDetailPage
-13. **~~SearchTab~~** **<u>⇒ turn component into Search container</u>**
+   - onClickPlace() - if selectedDay state is 'total' and certain place is clicked, the markers belonging to same day with selected one are highlighted. And the 'currentTabDay' state of 'MyRoute' component is also changed
+10. **Search**
     - onChangeSearchQuery() - save changed search query text to 'searchQuery' state
     - onClickSearchButton() - call `GET 'place/search/'` api to get search results based on search query
     - onClickAddtoCartButton() - call `POST 'place/:id/cart/'` api to add specific place into current folder and to use it in 'place' tab
-14. **~~MyPlaceList~~** **<u>⇒ combined with Place component</u>**
-    - onDragPlace() - drag clicked place inside create/edit page. If user drops the place inside route section, the order of the route rearranged depending on where user drops. If user drops the place inside places tab section, the place removed from route and add to place tab(cart)
-15. **~~MyRoutes~~** **<u>⇒ divided into MyRoutesSection component and CreateEditPost container</u>**
-    - onClickDayButton() - change current route tab as clicked day's route
-    - onClickAddDayButton() - add one more day
-    - onDragPlace() - drag clicked place inside create/edit page. If user drops the place inside route section, the order of the route rearranged depending on where user drops. If user drops the place inside places tab section, the place removed from route and add to place tab(cart).
-    - onClickPathTransportation() - change path's transportation type. The kinds of Types are as follows: car, foot, bike and bus.
-    - onClickDeleteDayButton() - remove clicked day and move the places belonging that day to places tab
-16. **<u>CreateEditHeader</u>**
-    
-    **<u>= header component which is used for CreateEditPost page</u>**
-    
-17. **<u>CreatePlaceCard</u>**
-    
-    **<u>= place card extracted from CreateEditPost page which supports drag and drop action</u>**
-    
-18. **<u>FolderList</u>**
-    
-    **<u>= lists of folders for request.user</u>**
-    
-19. **<u>PlaceItem</u>**
-    
-    **<u>= card item rendered from UserInfo page</u>**
-    
-20. **<u>PlaceSearchSection</u>**
-    
-    **<u>= search results for each place from KAKAO map api</u>**
-    
-21. **<u>PostHeader</u>**
-    
-    **<u>= header component which is used for PostDetail page</u>**
+11. **MyRoutesSection**
+    - movePlace() - drag clicked place inside create/edit page. If user drops the place inside route section, the order of the route rearranged depending on where user drops. If user drops the place inside places tab section, the place removed from route and add to place tab(cart).
+12. **CreateEditHeader**
+13. **CreatePlaceCard**
+14. **PlaceItem**
+15. **PlaceSearchSection**
+16. **PostHeader**
+17. **PostItem**
+    - navLink to the PostDetailPage
+18. **ServiceInfo**
 
 ### 3. Redux Reducers
 
-<img width="780" alt="스크린샷 2021-10-30 오후 5 51 49" src="https://user-images.githubusercontent.com/53823950/139526673-f40dd754-6428-4d3b-b49c-8b9a5dcb5080.png">
+<img width="780" alt="스크린샷 2021-10-30 오후 5 51 49" src="https://user-images.githubusercontent.com/53823950/139526673-f40dd754-6428-4d3b-b49c-8b9a5dcb5080.png">
 
 ### 4. Redux Action Creators
 
@@ -280,47 +250,43 @@ Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
 
 **[state]**
 
-- loggedUser: user Object(~~`{ id: int, email: string, username: string, pass, profile_image: string`~~ => <u>**`{ id: int, email: string, username: string, pass, profile_image: string, folders: [] }`**</u>)
+- loggedUser: user Object(`{ id: int, email: string, username: string, pass, profile_image: string, folders: [] }`)
 
 **[action]**
 
 - **signupAction**(email: string, username: string, password: string)
-  - `POST` ~~('/signup/')~~ <u>**(`/user/signup/`)**</u>
+  - `POST` (`/user/signup/`)
   - create new user with email, username and password
 
 - **signinAction**(email: string, password: string)
-  - `POST` ~~('/signin/')~~ <u>**(`/user/signin/`)**</u>
+  - `POST` (`/user/signin/`)
   - signin
 
 - **signoutAction**(authorization: (sessionId), email: string, password: string)
-  - `POST` ~~('/signout/')~~ <u>**(`/user/signout/`)**</u>
+  - `POST` (`/user/signout/`)
   - signout
 
 - **editProfileAction**(authorization: (sessionId), user_id: number, profileImage: string, userName: string, password: string)
-  - `PUT` ~~('/user/:user_id/')~~ <u>**(`/user/${user_id}/edit/`)**</u>
+  - `PUT` (`/user/${user_id}/edit/`)
   - edit user infomation
 
-- <u>**addFolderAction(authorization: (sessionId), user_id: number, folder_name: string)**</u>
-  - <u>**`POST` (`/user/${user_id}/folder/new/`)**</u>
-  - <u>**add new folder of certain user**</u>
+- addFolderAction(authorization: (sessionId), user_id: number, folder_name: string)
+  - `POST` (`/user/${user_id}/folder/new/`)
+  - add new folder of certain user
 
-- <u>**editFolderAction(authorization: (sessionId), user_id: number, fid: string, formData: { folder_name: string })**</u>
-    - <u>**`PUT` (`/user/${user_id}/folder/${fid}/edit/`)**</u>
-    - <u>**edit folder name with given inputs**</u>
+- editFolderAction(authorization: (sessionId), user_id: number, fid: string, formData: { folder_name: string })
+    - `PUT` (`/user/${user_id}/folder/${fid}/edit/`)
+    - edit folder name with given inputs
 
-- <u>**deleteFolderAction(authorization: (sessionId), user_id: number, fid: number)**</u>
-    - <u>**`DELETE` (`/user/${user_id}/folder/${fid}/delete/`)**</u>
-    - <u>**delete specific folder**</u>
+- deleteFolderAction(authorization: (sessionId), user_id: number, fid: number)
+    - `DELETE` (`/user/${user_id}/folder/${fid}/delete/`)
+    - delete specific folder
 
 ### (2) Post Action
 
 **[state]**
 
-- ~~currentPost: Post Object(`{title: string, author_id: number, header_img: string, days: number, folder_id: number, is_shared, theme, comment: [], season: string, location: object, availableWithOutCar: string}`)~~
-  
-- ~~folderList: folder Object(`{id: number, title: string, routes: [], places: []}[]`)~~
-
-- <u>**posts: {id: number,
+- posts: {id: number,
   title: string,
   author_name: string,
   author_id: number,
@@ -337,9 +303,9 @@ Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
   comments: CommentType[],
   places: PlaceType[],
   like_counts: number,
-  liked: boolean}[]**</u>
+  liked: boolean}[]
 
-- <u>**detailedPost: {id: number,
+- detailedPost: {id: number,
   title: string,
   author_name: string,
   author_id: number,
@@ -356,36 +322,36 @@ Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
   comments: CommentType[],
   places: PlaceType[],
   like_counts: number,
-  liked: boolean}**</u>
+  liked: boolean}
 
-- <u>**selectedFolder: {id: number, name: string}**</u>
+- selectedFolder: {id: number, name: string}
   
-- <u>**datedSorted: {id: number,
+- datedSorted: {id: number,
   thumbnail_image: string,
   title: string,
   author_name: string,
   author_id: number,
   like_count: number,
   comment_count: number,
-  is_shared: boolean}[]**</u>
+  is_shared: boolean}[]
 
-- <u>**search: {id: number,
+- search: {id: number,
   thumbnail_image: string,
   title: string,
   author_name: string,
   author_id: number,
   like_count: number,
   comment_count: number,
-  is_shared: boolean}[]**</u>
+  is_shared: boolean}[]
 
-- <u>**likeSorted: {id: number,
+- likeSorted: {id: number,
   thumbnail_image: string,
   title: string,
   author_name: string,
   author_id: number,
   like_count: number,
   comment_count: number,
-  is_shared: boolean}[]**</u>
+  is_shared: boolean}[]
 
 **[action]**
 
@@ -395,109 +361,41 @@ Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
   
 <br>
 
-- <u>**getPostsAction()**</u>
-  - <u>**`GET('/post/')`**</u>
-  - <u>**get all posts objects**</u>
+- getPostsAction()
+  - `GET('/post/')`
+  - get all posts objects
 
 <br>
 
-- <u>**cartPostAction(postId: number, folderId: number)**</u>
-  - <u>**`GET` (`/post/${posdId}/cart/${folderId}/`)**</u>
-  - <u>**put given post to the cart**</u>
+- cartPostAction(postId: number, folderId: number)
+  - `GET` (`/post/${posdId}/cart/${folderId}/`)
+  - put given post to the cart
 
 <br>
 
-- <u>**createPostAction(formData: FormDataType)**</u>
-  - <u>**`POST('/post/create/')`**</u>
-  - <u>**create new post with given data**</u>
-  - <u>**FormDataType: {title: string, is_shared: boolean, header_image: string, days: string, theme: string, season: string, location: string, availableWithoutCar: boolean, folder_id: string, places: PlaceType}**</u>
+- createPostAction(formData: FormDataType)
+  - `POST('/post/create/')`
+  - create new post with given data
+  - FormDataType: {title: string, is_shared: boolean, header_image: string, days: string, theme: string, season: string, location: string, availableWithoutCar: boolean, folder_id: string, places: PlaceType}
 
 <br>
 
-- <u>**searchAction(searchForm: { keyword: string, season: string, location: string. days: string, theme: string, transportation: string })**</u>
-  - <u>**`POST ('/post/search/')`**</u>
-  - <u>**search other's posts with given filters**</u>
+- searchAction(searchForm: { keyword: string, season: string, location: string. days: string, theme: string, transportation: string })
+  - `POST ('/post/search/')`
+  - search other's posts with given filters
 
 <br>
 
-- <u>**getCommentsAction(postId: number)**</u>
-  - <u>**`GET` `(/post/${postId}/comment/)`**</u>
-  - <u>**get comment list of specific post**</u>
+- getCommentsAction(postId: number)
+  - `GET` `(/post/${postId}/comment/)`
+  - get comment list of specific post
 
 <br>
-
-- ~~editPost(authorization: (sessionId), post_id, post)~~
-  - ~~`PUT('post/:post_id/')`~~
-  - ~~edit specific post with post and save it to redux state 'currentPost'~~
-  
-<br>
-
-- ~~deletePost(authorization: (sessionId), post_id)~~
-  - ~~`DELELTE('post/:post_id/')`~~
-  - ~~delete specific post~~
-
-<br>
-
-- ~~createPost(authorization: (sessionId), post)~~
-  - ~~`POST('post/)`~~
-  - ~~create new post with postData~~
-
-<br>
-
-- ~~getFolderList(authorization: (sessionId), user_id: number)~~
-  - ~~`GET('/user/:user_id/folder/')`~~
-  - ~~get folder List. Each contain places or routes~~
-  
-<br>
-
-- ~~getSpecificFolder(authorization: (sessionId), user_id: number, folder_id)~~
-  - ~~`GET('user/:folder_id/folder/:folder_id')`~~
-  - ~~get specific folder data~~
-
-- ~~createFolder(authorization: (sessionId), user_id: number, folder_name: string, folder_id: string)~~
-  - ~~`POST('user/:folder_id/folder/')`~~
-  - ~~create new folder with `folder_name` input~~
-  
-<br>
-
-- ~~deleteFolder(authorization: (sessionId), user_id, folder_id)~~
-  - ~~`DELETE('user/:user_id/folder/:folder_id/')`~~
-  - ~~delete specific folder~~
-  
-<br>
-
-- ~~editFolder(authorization: (sessionId), user_id: number, folder_id: number, title: string)~~
-  - ~~`PUT('user/:user_id/folder/:folder_id/')`~~
-  - ~~edit specific folder's title with title input~~
-  
-<br>
-
-- ~~addPlaceToFolder(authorization: (sessionId), place_id: number, folder_id: number)~~
-  - ~~`POST('place/:place_id/cart/')`~~
-  - ~~add place to specific folder (folder_id is delivered into `POST` body)~~
-  
-<br>
-
-- ~~deletePlaceFromFolder(authorization: (sessionId), place_id: number, folder_id: number)~~
-  - ~~`DELETE('place/:place_id/cart/')`~~
-  - ~~delete place from specific folder (folder_id is delivered into `DELETE`, body)~~
-  
-<br>
-
-- ~~addPostToFolder(authorization: (sessionId), post_id: number, folder_id: number)~~
-  - ~~`POST('place/:post_id/cart/')`~~
-  - ~~add post to specific folder (folder_id is delivered into `POST` body)~~
-  
-<br>
-
-- ~~deletePostFromFolder(authorization: (sessionId), post_id: number, folder_id: number)~~
-  - ~~`DELETE('place/:post_id/cart/')`~~
-  - ~~delete post from specific folder (folder_id is delivered into `DELETE`, body)~~
 
 
 ### Backend Design
 The frontend and the backend exchange parsed json data using Restful API described below. Objects on json data inlcude all the fields if there is not any other statement.
-### **<u>User</u>**
+### **User**
 | API                          | GET                       | POST            | PUT              | DELETE                       |
 | ---------------------------- | ------------------------- | --------------- | ---------------- | ---------------------------- |
 | user/signup/                 | X                         | Create new user | X                | X                            |
@@ -511,7 +409,7 @@ The frontend and the backend exchange parsed json data using Restful API describ
 | user/:id/folder/:fid/delete/ | X                         | X               | X                | Delete folder and components |
 | user/:id/like/               | Get liked posts           | X               | X                | X                            |
 | user/:id/share/              | Get shared posts          | X               | X                | X                            |
-| <u>**user/:id/posts/**</u>   | <u>**Get posts written by user**</u> | <u>**X**</u>       | <u>**X**</u>       | <u>**X**</u>                            |
+| user/:id/posts/              | Get posts written by user | X               | X                | X                            |
 
 - POST user/signup/
 ```
@@ -573,16 +471,16 @@ response : { liked_posts }
 Each post in liked_posts only includes *id, thumbnail_image, title, author, like_count, comment_count,* and *is_shared* fields.
 - GET user/:id/share/ 
 ```
-request : { <u>**authorization**</u> }
+request : { authorization }
 response : { shared_posts }
 ```
 Each post in shared_posts only includes *id, thumbnail_image, title, author, like_count, comment_count,* and *is_shared* fields.
-- <u>**GET user/:id/posts/**</u>
+- GET user/:id/posts/
 ```
 request : {  }
 response : { posts }
 ```
-<u>**Each post in shared_posts only includes *id, thumbnail_image, title, author_name, author_id, <u>**is_shared,**</u> like_counts, comment_counts, location, days, season, theme, availableWithoutCar* and *created_at* fields.**</u>
+Each post in shared_posts only includes *id, thumbnail_image, title, author_name, author_id, is_shared, like_counts, comment_counts, location, days, season, theme, availableWithoutCar* and *created_at* fields.
 
 
 ### **Post**
@@ -592,10 +490,10 @@ response : { posts }
 | post/search/                  | Get post search result | X                      | X              | X                   |
 | post/create/                  | X                      | Create post            | X              | X                   |
 | post/:post_id/                | Get post information   | X                      | X              | X                   |
-| post/:post_id/share/          | <u>**Share post**</u>  | <u>**X**</u>           | X              | X                   |
+| post/:post_id/share/          | Share post             | X                      | X              | X                   |
 | post/:post_id/edit/           | X                      | X                      | Edit post info | Delete post         |
 | post/:post_id/cart/:fid/      | X                      | Add post in cart       | X              | Remove post in Cart |
-| post/:post_id/like/           | Like post              | X                      | X              | <u>**X**</u>        |
+| post/:post_id/like/           | Like post              | X                      | X              | X                   |
 | post/:post_id/comment/        | Get comments on post   | X                      | X              | X                   |
 | post/:post_id/comment/create/ | X                      | Create comment on post | X              | X                   |
 | post/:post_id/comment/:cid/   | X                      | X                      | Edit comment   | Delete comment      |
@@ -615,7 +513,7 @@ Each place in *places* should include all necessary fields. <br>
 
 - POST post/search/ 
 ```
-request : { keyword, days, location, theme, season, <u>**transportation**</u> }
+request : { keyword, days, location, theme, season, transportation }
 response : { posts }
 ```
 Each post in liked_posts only includes *id, thumbnail_image, title, author_name, author_id, like_count, comment_count,* and *is_shared* fields.
@@ -628,7 +526,7 @@ Each comment in *comments* should include *id, content, author_id, username, pro
 Each place in *places* should include all necessary fields. <br>
 <u>**`pathList` field is added to response body**</u>
 
-- <u>**GET**</u> post/:post_id/share/
+- GET post/:post_id/share/
 ```
 request : { authorization }
 response : {  }
@@ -724,39 +622,40 @@ response : {  }
 # Implementation Plan  
 There are a number of tasks for future sprints. However, some tasks need dependencies that have to be addressed before starting the tasks. For example, every model should be made first according to model design before writing Frontend components since there are several pages that should fetch model data. Additionally, our team will make raw data to test whether post detail page works as expected.   
 
-| URL                         | page                 | Feature                                                    | Days | Sprints | Person            | Challenge                                       |
-| --------------------------- | -------------------- | ---------------------------------------------------------- | ---- | ------- | ----------------- | ----------------------------------------------- |
-|                             | NavBar               | redirection                                                | 1    | 3       | jeongwoo          |                                                 |
-|                             | raw data             | raw data makeup                                            | 3    | 3       | nayoung, jeongwoo |                                                 |
-| /sign_up                    | SignUpPage           | user sign up                                               | 1    | 3       | nayoung, jeongwoo |                                                 |
-| /sign_in                    | SignInPage           | user sign in                                               | 1    | 3       | nayoung, jeongwoo |                                                 |
-| /main                       | MainPage             | search filters, sort                                       | 3    | 4       | nayoung           |                                                 |
-|                             |                      | show search results                                        | 2    | 4       | mina              |                                                 |
-|                             |                      | show serviceInfo, footer                                   | 1    | 5       | jeongwoo          |                                                 |
-| /post/:id                   | PostDetailPage       | header                                                     | 1    | 3       | yebin             |                                                 |
-|                             |                      | route render, place description&info toggle                | 1    | 3       | mina, yebin       | retrieving place information from kakao map api |
-|                             |                      | add place, post to cart                                    | 2    | 3       | mina, yebin       |                                                 |
-|                             |                      | select folder modal                                        | 2    | 3       | yebin             |                                                 |
-|                             |                      | markups in map                                             | 1    | 4       | jeongwoo          |                                                 |
-|                             |                      | paths in map                                               | 2    | 4       | jeongwoo          | show path using kakaonavi api                   |
-|                             |                      | (if author is current logged in user) edit ,delete post    | 1    | 4       | nayoung           |                                                 |
-|                             |                      | likes, comments                                            | 2    | 4       | yebin             |                                                 |
-|                             |                      | share post                                                 | 1    | 4       | yebin             |                                                 |
-| /post/create /post/:id/edit | CreateEditDetailPage | header                                                     | 3    | 3       | yebin             |                                                 |
-|                             |                      | add, delete days                                           | 1    | 3       | jeongwoo          |                                                 |
-|                             |                      | markups in map                                             | 1    | 4       | jeongwoo          |                                                 |
-|                             |                      | paths in map                                               | 2    | 4       | jeongwoo          |                                                 |
-|                             |                      | paths calculation                                          | 1    | 4       | jeongwoo          |                                                 |
-|                             |                      | write and show place description&info                      | 3    | 4       | jeongwoo          |                                                 |
-|                             |                      | drag and drop between My Routes&Places                     | 5    | 4       | jeongwoo, yebin   | drag and drop feature implementation            |
-|                             |                      | drag and drop between places in My Routes                  | 5    | 4       | jeongwoo, yebin   |                                                 |
-|                             |                      | upload images on S3                                        | 3    | 5       | nayoung           | S3 settings on Django                           |
-| /user_info/:id              | UserInfo Page        | sidebar                                                    | 1    | 3       | mina              |                                                 |
-|                             |                      | shared route, liked route                                  | 1    | 3       | mina, nayoung     |                                                 |
-|                             |                      | edit folder                                                | 1    | 3       | nayoung           |                                                 |
-|                             |                      | show and delete Saved Routes, Place in cart, Route in cart | 1    | 4       | mina, nayoung     |                                                 |
-|                             |                      | delete folder                                              | 1    | 4       | nayoung           |                                                 |
-| /edit_profile               | Edit Profile Page    | edit profile image/username/password                       | 1    | 3       | nayoung, yebin    |                                                 |
+| URL                         | page                          | Feature                                                    | Days         | Sprints         | Person                       | Challenge                                       |
+| --------------------------- | ----------------------------- | ---------------------------------------------------------- | ------------ | --------------- | ---------------------------- | ----------------------------------------------- |
+|                             | NavBar                        | redirection                                                | 1            | 3               | jeongwoo                     |                                                 |
+|                             | raw data                      | raw data makeup                                            | 3            | 3               | nayoung, jeongwoo            |                                                 |
+| /sign_up                    | SignUpPage                    | user sign up                                               | 1            | 3               | nayoung, jeongwoo            |                                                 |
+| /sign_in                    | SignInPage                    | user sign in                                               | 1            | 3               | nayoung, jeongwoo            |                                                 |
+| /main                       | MainPage                      | search filters, sort                                       | 3            | 4               |  **<u> mina</u>**                   |                                                 |
+|                             |                               | show search results                                        | 2            | 4               | mina                         |                                                 |
+|                             |                               | show serviceInfo, footer                                   | 1            | 5               |  **<u> mina</u>**                     |                                                 |
+| /post/:id                   | PostDetailPage                | header                                                     | 1            | 3               | yebin                        |                                                 |
+|                             |                               | route render, place description&info toggle                | 1            | 3               | ~~**mina,**~~ yebin          | retrieving place information from kakao map api |
+|                             |                               | add place, post to cart                                    | 2            | 3               | ~~**mina,**~~ yebin          |                                                 |
+|                             |                               | select folder modal                                        | 2            | 3               | yebin                        |                                                 |
+|                             |                               | markups in map                                             | 1            | 4               | jeongwoo                     |                                                 |
+|                             |                               | ~~**paths in map**~~                                       | ~~**2**~~    | ~~**4**~~       | ~~**jeongwoo**~~             | ~~**show path using kakaonavi api**~~           |
+|                             |                               | (if author is current logged in user) edit ,delete post    | 1            | 4               | nayoung                      |                                                 |
+|                             |                               | likes, comments                                            | 2            | 4               | yebin                        |                                                 |
+|                             |                               | share post                                                 | 1            | **<u>5</u>**    | **<u>nayoung</u>**           |                                                 |
+| /post/create /post/:id/edit | **<u>CreateEditPostPage</u>** | header                                                     | 3            | **<u>4, 5</u>** | **<u>jeongwoo, nayoung</u>** |                                                 |
+|                             |                               | add, delete days                                           | 1            | **<u>5</u>**    | jeongwoo                     |                                                 |
+|                             |                               | markups in map                                             | 1            | 4               | jeongwoo                     |                                                 |
+|                             |                               | ~~**paths in map**~~                                       | ~~**2**~~    | ~~**4**~~       | ~~**jeongwoo**~~             |                                                 |
+|                             |                               | paths calculation                                          | 1            | **<u>5</u>**    | jeongwoo                     |                                                 |
+|                             |                               | show place info                                            | **<u>2</u>** | 4               | jeongwoo                     |                                                 |
+|                             |                               | **<u>write and show place description</u>**                | **<u>1</u>** | **<u>5</u>**    | **<u>nayoung</u>**           |                                                 |
+|                             |                               | drag and drop between My Routes&Places                     | 5            | **<u>5</u>**    | ~~**jeongwoo,**~~ yebin      | drag and drop feature implementation            |
+|                             |                               | drag and drop between places in My Routes                  | 5            | **<u>5</u>**    | ~~**jeongwoo,**~~ yebin      |                                                 |
+|                             |                               | ~~**upload images on S3**~~                                | ~~**3**~~    | ~~**5**~~       | ~~**nayoung**~~              | ~~**S3 settings on Django**~~                   |
+| /user_info/:id              | UserInfo Page                 | sidebar                                                    | 1            | 3               | mina                         |                                                 |
+|                             |                               | shared route, liked route                                  | 1            | 3               | mina, nayoung                |                                                 |
+|                             |                               | edit folder                                                | 1            | 3               | nayoung                      |                                                 |
+|                             |                               | show and delete Saved Routes, Place in cart, Route in cart | 1            | 4               | mina, nayoung                |                                                 |
+|                             |                               | delete folder                                              | 1            | 4               | nayoung                      |                                                 |
+| /edit_profile               | Edit Profile Page             | edit profile image/username/password                       | 1            | 3               | nayoung, yebin               |                                                 |
 
 # Testing Plan   
 ### Unit Testing
@@ -774,4 +673,4 @@ We will use Jest and Enzyme for acceptance test to check whether expected outcom
 For Integration Test, Travis CI will be used. 
 
 ### Testing goal
-Achieving test coverage over 90% is our testing goal. We will check both our test accuracy and test coverage. 
+Achieving test coverage over **<u> 80%</u>** is our testing goal. We will check both our test accuracy and test coverage. 
