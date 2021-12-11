@@ -607,8 +607,8 @@ response : { posts }
 Each post includes *id, title, author_name, author_id, header_image, thumbnail_image, days, folder_id, is_shared, theme, comment, season, location* and *availableWithoutCar*. Each comment includes *content* and *comment*.
 - POST post/create/
 ```
-request : { authorization, title, header_image, thumbnail_image, days, folder_id, is_shared, theme, season, location, availableWithoutCar, places }
-response : { id, title, author_name, author_id, header_image, thumbnail_image, days, folder_id, is_shared, theme, season, location, availableWithoutCar, places }
+request : { authorization, title, header_image, thumbnail_image, days, folder_id, is_shared, theme, season, location, availableWithoutCar, places, path_list }
+response : { id, title, author_name, author_id, header_image, thumbnail_image, days, folder_id, is_shared, theme, season, location, availableWithoutCar, places, pathList }
 ```
 Each place in *places* should include all necessary fields.
 - POST post/search/ 
@@ -620,7 +620,7 @@ Each post in liked_posts only includes *id, thumbnail_image, title, author_name,
 - GET post/:post_id/
 ```
 request : {  }
-response : { id, title, author_name, author_id, days, is_shared, theme, comments, season, location, availableWithoutCar, folder_id, folder_name, places, like_counts, liked, created_at }
+response : { id, title, author_name, author_id, days, is_shared, theme, comments, season, location, availableWithoutCar, folder_id, folder_name, places, like_counts, liked, created_at, pathList }
 ```
 Each comment in *comments* should include *id, content, author_id, username, profile_image* and *created_at*.
 Each place in *places* should include all necessary fields.
@@ -631,8 +631,8 @@ response : {  }
 ```
 - PUT post/:post_id/edit/
 ```
-request : { authorization, title, header_image, thumbnail_image, days, folder_id, is_share, theme, season, location, availableWithoutCar, places }
-response : { id, title, author_name, author_id, header_image, thumbnail_image, days, folder_name, folder_id, is_share, theme, season, location, availableWithoutCar, places }
+request : { authorization, title, header_image, thumbnail_image, days, folder_id, is_share, theme, season, location, availableWithoutCar, places, path_list }
+response : { id, title, author_name, author_id, header_image, thumbnail_image, days, folder_name, folder_id, is_share, theme, season, location, availableWithoutCar, places, pathList }
 ```
 Each place in *places* should include all necessary fields.
 
