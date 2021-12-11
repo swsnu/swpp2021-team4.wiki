@@ -14,8 +14,8 @@ Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
 ### **<u>Model</u>**
 ![model drawio](https://user-images.githubusercontent.com/68706684/143674214-cd44f750-bada-4829-bbcd-ea978df6ad7d.png)
 
-### Views
-![image](https://user-images.githubusercontent.com/68706684/139522390-52e80796-8b39-48c5-a1ce-b7c7e83fb09b.png)
+### **<u>Views</u>**
+![image](https://user-images.githubusercontent.com/68706684/145668315-c22dbb2d-74cc-4f79-8a05-b79fea61e408.png)
 
 1. `Sign Up Page` (**/signup**)
 -	Signing up a new user
