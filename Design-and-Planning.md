@@ -12,7 +12,7 @@ Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
 
 # Design Details 
 ### **<u>Model</u>**
-![model drawio](https://user-images.githubusercontent.com/68706684/143674214-cd44f750-bada-4829-bbcd-ea978df6ad7d.png)
+![model drawio](https://user-images.githubusercontent.com/68706684/145668525-c2b59233-7f2a-4471-a7fa-c44a29f7e4ae.png)
 
 ### **<u>Views</u>**
 ![image](https://user-images.githubusercontent.com/68706684/145668315-c22dbb2d-74cc-4f79-8a05-b79fea61e408.png)
