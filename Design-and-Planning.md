@@ -527,7 +527,7 @@ Each comment in *comments* should include *id, content, author_id, username, pro
 Each place in *places* should include all necessary fields. <br>
 <u>**`pathList` field is added to response body**</u>
 
-**<u> - GET post/:post_id/routes/ </u>**
+- **<u>GET post/:post_id/routes/ </u>**
 ```
 request: {  }
 response:{places}
