@@ -490,6 +490,7 @@ Each post in shared_posts only includes *id, thumbnail_image, title, author_name
 | post/search/                  | Get post search result | X                      | X              | X                   |
 | post/create/                  | X                      | Create post            | X              | X                   |
 | post/:post_id/                | Get post information   | X                      | X              | X                   |
+| **<u>post/:post_id/routes/**</u>|**<u>Get post place info</u>**|**<u>X</u>**    | **<u>X</u>**   | **<u>X</u>**        |
 | post/:post_id/share/          | Share post             | X                      | X              | X                   |
 | post/:post_id/edit/           | X                      | X                      | Edit post info | Delete post         |
 | post/:post_id/cart/:fid/      | X                      | Add post in cart       | X              | Remove post in Cart |
@@ -525,6 +526,12 @@ response : { id, title, author_name, author_id, days, is_shared, theme, comments
 Each comment in *comments* should include *id, content, author_id, username, profile_image* and *created_at*.
 Each place in *places* should include all necessary fields. <br>
 <u>**`pathList` field is added to response body**</u>
+
+**<u> - GET post/:post_id/routes/ </u>**
+```
+request: {  }
+response:{places}
+```
 
 - GET post/:post_id/share/
 ```
