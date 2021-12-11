@@ -7,7 +7,7 @@ Rev. 1.3&nbsp;&nbsp;&nbsp;2021-12-11&nbsp;&nbsp;&nbsp;Revised Version <Br>
 ### Notice
 Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
 
-# System Architecture
+# **<u>System Architecture</u>**
 ![System Architecture 001](https://user-images.githubusercontent.com/68706684/145669645-f86f9d3f-f018-41f9-bab2-03063e2498c9.png)
 
 # Design Details 
