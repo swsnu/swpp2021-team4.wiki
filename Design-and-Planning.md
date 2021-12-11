@@ -608,9 +608,11 @@ Each post includes *id, title, author_name, author_id, header_image, thumbnail_i
 - POST post/create/
 ```
 request : { authorization, title, header_image, thumbnail_image, days, folder_id, is_shared, theme, season, location, availableWithoutCar, places, path_list }
-response : { id, title, author_name, author_id, header_image, thumbnail_image, days, folder_id, is_shared, theme, season, location, availableWithoutCar, places, pathList }
+response : { id, title, author_name, author_id, header_image, thumbnail_image, days, folder_id, is_shared, theme, season, location, availableWithoutCar, places, pathList}
 ```
-Each place in *places* should include all necessary fields.
+Each place in *places* should include all necessary fields. <br>
+<u>**`path_list` and `pathList` fields are respectively added to request and response body**</u>
+
 - POST post/search/ 
 ```
 request : { keyword, days, location, theme, season, <u>**transportation**</u> }
@@ -623,7 +625,9 @@ request : {  }
 response : { id, title, author_name, author_id, days, is_shared, theme, comments, season, location, availableWithoutCar, folder_id, folder_name, places, like_counts, liked, created_at, pathList }
 ```
 Each comment in *comments* should include *id, content, author_id, username, profile_image* and *created_at*.
-Each place in *places* should include all necessary fields.
+Each place in *places* should include all necessary fields. <br>
+<u>**`pathList` field is added to response body**</u>
+
 - <u>**GET**</u> post/:post_id/share/
 ```
 request : { authorization }
@@ -634,7 +638,8 @@ response : {  }
 request : { authorization, title, header_image, thumbnail_image, days, folder_id, is_share, theme, season, location, availableWithoutCar, places, path_list }
 response : { id, title, author_name, author_id, header_image, thumbnail_image, days, folder_name, folder_id, is_share, theme, season, location, availableWithoutCar, places, pathList }
 ```
-Each place in *places* should include all necessary fields.
+Each place in *places* should include all necessary fields. <br>
+<u>**`path_list` and `pathList` fields are respectively added to request and response body**</u>
 
 - DELETE post/:post_id/edit/
 ```
