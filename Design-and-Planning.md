@@ -8,7 +8,7 @@ Rev. 1.3&nbsp;&nbsp;&nbsp;2021-12-11&nbsp;&nbsp;&nbsp;Revised Version <Br>
 Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
 
 # **<u>System Architecture</u>**
-![System Architecture 001](https://user-images.githubusercontent.com/68706684/145669645-f86f9d3f-f018-41f9-bab2-03063e2498c9.png)
+![System Architecture](https://user-images.githubusercontent.com/68706684/145794975-64188676-5d33-480c-93fc-768110012fd5.png)
 
 # Design Details 
 ### **<u>Model</u>**
