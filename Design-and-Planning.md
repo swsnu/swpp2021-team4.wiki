@@ -126,26 +126,26 @@ Rev. 1.4&nbsp;&nbsp;&nbsp;2021-12-17&nbsp;&nbsp;&nbsp;Revised Version <Br>
   - onChangeCity() - change cities according to selected city
 2. **SearchResultList**
 3. **Signin**
-   - onChangeInputs(): change userInputs(with 'userEmail', 'userPassword' key)
-   - onClickSignInButton() - call `POST 'user/signin/'`. Login user with 'userInputs' argument
-   - onPressEnterKey() - call onClickSignInButton when user pressed enter key
+  - onChangeInputs(): change userInputs(with 'userEmail', 'userPassword' key)
+  - onClickSignInButton() - call `POST 'user/signin/'`. Login user with 'userInputs' argument
+  - onPressEnterKey() - call onClickSignInButton when user pressed enter key
 4. **Signup**
   - onChangeInputs(): change userInputs(with 'userName', 'userPassword', checkUserPassword', 'userEmail' key)
   - validateForm() - check if all inputs are filled and validate email and password
   - onClickSignUpButton() - call `POST 'user/signup/'` api. Signup user 'userInputs' argument then redirect to MainPage
 5. **PostDetail**
-   - onClickAddPostCartButton() - show select folder modal when user clicks 'Add this route to cart' button
-   - onClickAddPlaceCartButton() - show select folder modal when user clicks place's cart icon
-   - onClickModalBackground() - close modal or stop adding post/place to cart 
-   - onClickCloseModal() - close modal
-   - onClickFolderSelect() - call cartPostAction when adding post to cart and call `POST '/place/:id/cart/:fid/` when adding place to cart
+  - onClickAddPostCartButton() - show select folder modal when user clicks 'Add this route to cart' button
+  - onClickAddPlaceCartButton() - show select folder modal when user clicks place's cart icon
+  - onClickModalBackground() - close modal or stop adding post/place to cart 
+  - onClickCloseModal() - close modal
+  - onClickFolderSelect() - call cartPostAction when adding post to cart and call `POST '/place/:id/cart/:fid/` when adding place to cart
   - placeMapping() - render all the places and paths
-   - onClickPostShareButton() - call `GET '/post/:id/share/'` when all the fields are filled
+  - onClickPostShareButton() - call `GET '/post/:id/share/'` when all the fields are filled
   - onClickPostLikeButton() - call `GET 'post/:id/like/`. Like the post
-   - onChangeCommentInput() - set state according to comment input
-   - onClickCommentCreateButton() - call `POST 'post/:id/comment/'`. Create new comment into the post
-   - onClickCommentDeleteButton() - when the author is currently logged in user, call `DELETE 'post/:id/comment/:cid/'`. Delete the user's comment into the post
-   - onClickPostDeleteButton() - call deletPostAction when button is clicked
+  - onChangeCommentInput() - set state according to comment input
+  - onClickCommentCreateButton() - call `POST 'post/:id/comment/'`. Create new comment into the post
+  - onClickCommentDeleteButton() - when the author is currently logged in user, call `DELETE 'post/:id/comment/:cid/'`. Delete the user's comment into the post
+  - onClickPostDeleteButton() - call deletPostAction when button is clicked
 6. **SelectFolderModal**
   - onClickFolder() - finish editing/creating if user was editing folder or creating a new folder
   - onClickEditFolder() - set state to edit folder
@@ -158,39 +158,39 @@ Rev. 1.4&nbsp;&nbsp;&nbsp;2021-12-17&nbsp;&nbsp;&nbsp;Revised Version <Br>
   - onPressEnterMakeFolder() - call the same api with onCompleteMakeFolder() when enter key is pressed
 7. **UserInfo**
 8. **EditProfile**
-    - onChangeInputs() - change state with the given input
-    - onChangeFile() - change userProfile Image with the given input
-    - onClickEditProfileButton() - call `PUT 'user/:id/'` api. edit user's profile with 'userInputs' data
+  - onChangeInputs() - change state with the given input
+  - onChangeFile() - change userProfile Image with the given input
+  - onClickEditProfileButton() - call `PUT 'user/:id/'` api. edit user's profile with 'userInputs' data
 9.  **CreateEditPost**
-    - changeLocationQuery() - set state according to location input
-    - onChangePlaceDescription() - set editing place state when user clicked 'edit description' button
-    - onAddPlace() - set state when user added place to MyRoutes section
-    - onEditPlace() - set state when user edited place description
-    - onChangePath() - change path's transportation type. The kinds of Types are as follows: car, foot, bike and bus
-    - onDeletePlace() - remove place from state
-    - isPlaceInRoute() - check whether the place is on MyRoutes section
-    - onClickRouteSubmitButton() - call `GET /post/:id/` and get base route when user selected a route on SelectRouteModal
-    - onClickCreateEditButton() - call createPostAction to create new Post or call editPostAction to edit the original Post depending on from where user comes to this page. After calling api, user is redirected to the previous page
-    - onChangePostInfoData() - save post data on postInfoState
-    - onClickAvailableWithoutCar() - set state when user clicked 'availableWithoutCar' check input
-    - onClickDay() - change current route tab as clicked day's route
-    - onClickDeleteDay() - remove clicked day and move the places belonging that day to places tab
-    - onClickAddIcon() - add one more day
-    - onClickTabButton() - change type of left-most tab between 'search' and 'place'
-    - onClickRoute() - set state when route is selected on SelectRouteModal
-    - onClickCloseModal() - close SelectRouteModal and set empty route as base route
+  - changeLocationQuery() - set state according to location input
+  - onChangePlaceDescription() - set editing place state when user clicked 'edit description' button
+  - onAddPlace() - set state when user added place to MyRoutes section
+  - onEditPlace() - set state when user edited place description
+  - onChangePath() - change path's transportation type. The kinds of Types are as follows: car, foot, bike and bus
+  - onDeletePlace() - remove place from state
+  - isPlaceInRoute() - check whether the place is on MyRoutes section
+  - onClickRouteSubmitButton() - call `GET /post/:id/` and get base route when user selected a route on SelectRouteModal
+  - onClickCreateEditButton() - call createPostAction to create new Post or call editPostAction to edit the original Post depending on from where user comes to this page. After calling api, user is redirected to the previous page
+  - onChangePostInfoData() - save post data on postInfoState
+  - onClickAvailableWithoutCar() - set state when user clicked 'availableWithoutCar' check input
+  - onClickDay() - change current route tab as clicked day's route
+  - onClickDeleteDay() - remove clicked day and move the places belonging that day to places tab
+  - onClickAddIcon() - add one more day
+  - onClickTabButton() - change type of left-most tab between 'search' and 'place'
+  - onClickRoute() - set state when route is selected on SelectRouteModal
+  - onClickCloseModal() - close SelectRouteModal and set empty route as base route
 10. **MyPage**
-    - onEditProfile() - change 'isSubmitted' state into true
-    - onChangeEditFolder() - change folder name according to the user inputs
-    - onClickEditFolder() - set folder inputs according to the inputs
-    - onEditFolder() - call editFolderAction dispatch function & edit folder name
-    - onPressEnterEditFolder() - call onEditFolder() when enter key is pressed
-    - onDeleteFolder() - call deleteFolderAction dispatch function & delete selected folder
-    - onClickFolder() - call `GET 'user/:id/folder/:fid/'` api. render all the posts and places that user added on the selected folder
-    - onClickLike() - call `GET 'user/:id/like/'` api. Render all the posts that user liked
-    - onClickShare() - call `GET 'user/:id/share/'` api. Render all the posts that user shared
-    - onClickUncartPlaceCart() - call `DELETE 'place/:id/cart/'` api. Remove places in cart
-    - onClickUncartPostCart() - call. `DELETE 'post/:id/cart/'` api. Remove posts in cart
+  - onEditProfile() - change 'isSubmitted' state into true
+  - onChangeEditFolder() - change folder name according to the user inputs
+  - onClickEditFolder() - set folder inputs according to the inputs
+  - onEditFolder() - call editFolderAction dispatch function & edit folder name
+  - onPressEnterEditFolder() - call onEditFolder() when enter key is pressed
+  - onDeleteFolder() - call deleteFolderAction dispatch function & delete selected folder
+  - onClickFolder() - call `GET 'user/:id/folder/:fid/'` api. render all the posts and places that user added on the selected folder
+  - onClickLike() - call `GET 'user/:id/like/'` api. Render all the posts that user liked
+  - onClickShare() - call `GET 'user/:id/share/'` api. Render all the posts that user shared
+  - onClickUncartPlaceCart() - call `DELETE 'place/:id/cart/'` api. Remove places in cart
+  - onClickUncartPostCart() - call. `DELETE 'post/:id/cart/'` api. Remove posts in cart
 
 ### Components
 
@@ -202,30 +202,21 @@ Rev. 1.4&nbsp;&nbsp;&nbsp;2021-12-17&nbsp;&nbsp;&nbsp;Revised Version <Br>
 4. **FolderList**
 5. **Footer**
 6. **Map**
-    <!-- - onClickDropdownButton() - show the list of days. the list contains 'total' option
-    - onClickDay() - change selectedDay state as select day. The map only shows markers of place belonging to that day
-
-        ***Create/Edit page only**
-
-   - onClickPlace() - if selectedDay state is 'total' and certain place is clicked, the markers belonging to same day with selected one are highlighted. And the 'currentTabDay' state of 'MyRoute' component is also changed -->
 7. **MyRoutesSection**
-    - movePlace() - drag clicked place inside create/edit page. If user drops the place inside route section, the order of the route rearranged depending on where user drops. If user drops the place inside places tab section, the place removed from route and add to place tab(cart).
-    - renderDayButtons() - render day buttons
+  - movePlace() - drag clicked place inside create/edit page. If user drops the place inside route section, the order of the route rearranged depending on where user drops. If user drops the place inside places tab section, the place removed from route and add to place tab(cart).
+  - renderDayButtons() - render day buttons
 8. **NavBar**
-    - navLink to MainPage
-    - navLink to SignUpPage when not logged in
-    - navLink to SignInPage when not logged in
-    - navLink to CreateEditPostPage
-    - navLink to UserInfoPage
-    - onClickSignOutButton() - call `POST 'user/logout/'` api. Logout the user.
+  - navLink to MainPage
+  - navLink to SignUpPage when not logged in
+  - navLink to SignInPage when not logged in
+  - navLink to CreateEditPostPage
+  - navLink to UserInfoPage
+  - onClickSignOutButton() - call `POST 'user/logout/'` api. Logout the user.
 9. **Path**
   - onChangeSelectOption() - change path when select option is changed
 10. **Place**
-    <!-- - onClickDescription() - expand description section of specific place and also show place informations like address and contact.
-    - onChangeDescription() - change the value of description as user input
-    - onDragPlace() - drag clicked place inside create/edit page. If user drops the place inside route section, the order of the route rearranged depending on where user drops. If user drops the place inside places tab section, the place removed from route and add to place tab(cart) -->
-    - appendToggle() - show place info
-    - removeToggle() - hide place info
+  - appendToggle() - show place info
+  - removeToggle() - hide place info
 11. **PlaceItem**
 12. **PlaceSearchSection**
   - isPlaceInCart() - check whether the place is on cart
@@ -240,8 +231,8 @@ Rev. 1.4&nbsp;&nbsp;&nbsp;2021-12-17&nbsp;&nbsp;&nbsp;Revised Version <Br>
   - postTheme() - set theme state according to selected value of input
   - onClickEdit() - redirect to 'Edit Post Page'
 14. **PostItem**
-    - navLink to the PostDetailPage
-    - navLink to the UserInfoPage
+  - navLink to the PostDetailPage
+  - navLink to the UserInfoPage
 15. **SelectRouteModal**
 16. **ServiceInfo**
 
@@ -281,12 +272,12 @@ Rev. 1.4&nbsp;&nbsp;&nbsp;2021-12-17&nbsp;&nbsp;&nbsp;Revised Version <Br>
   - add new folder of certain user
 
 - editFolderAction(authorization: (sessionId), user_id: number, fid: string, formData: { folder_name: string })
-    - `PUT` (`/user/${user_id}/folder/${fid}/edit/`)
-    - edit folder name with given inputs
+  - `PUT` (`/user/${user_id}/folder/${fid}/edit/`)
+  - edit folder name with given inputs
 
 - deleteFolderAction(authorization: (sessionId), user_id: number, fid: number)
-    - `DELETE` (`/user/${user_id}/folder/${fid}/delete/`)
-    - delete specific folder
+  - `DELETE` (`/user/${user_id}/folder/${fid}/delete/`)
+  - delete specific folder
 
 ### (2) Post Action
 
