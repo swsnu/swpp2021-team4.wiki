@@ -124,7 +124,6 @@ Rev. 1.4&nbsp;&nbsp;&nbsp;2021-12-17&nbsp;&nbsp;&nbsp;Revised Version <Br>
   - onPressEnterSearch() - call onClickSearch() when enter key is pressed
   - onChangeRegion() - change regions and show city select input according to selected region
   - onChangeCity() - change cities according to selected city
-2. **SearchResultList**
 3. **Signin**
   - onChangeInputs(): change userInputs(with 'userEmail', 'userPassword' key)
   - onClickSignInButton() - call `POST 'user/signin/'`. Login user with 'userInputs' argument
