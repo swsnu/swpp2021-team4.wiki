@@ -124,15 +124,15 @@ Rev. 1.4&nbsp;&nbsp;&nbsp;2021-12-17&nbsp;&nbsp;&nbsp;Revised Version <Br>
   - onPressEnterSearch() - call onClickSearch() when enter key is pressed
   - onChangeRegion() - change regions and show city select input according to selected region
   - onChangeCity() - change cities according to selected city
-3. **Signin**
+2. **Signin**
   - onChangeInputs(): change userInputs(with 'userEmail', 'userPassword' key)
   - onClickSignInButton() - call `POST 'user/signin/'`. Login user with 'userInputs' argument
   - onPressEnterKey() - call onClickSignInButton when user pressed enter key
-4. **Signup**
+3. **Signup**
   - onChangeInputs(): change userInputs(with 'userName', 'userPassword', checkUserPassword', 'userEmail' key)
   - validateForm() - check if all inputs are filled and validate email and password
   - onClickSignUpButton() - call `POST 'user/signup/'` api. Signup user 'userInputs' argument then redirect to MainPage
-5. **PostDetail**
+4. **PostDetail**
   - onClickAddPostCartButton() - show select folder modal when user clicks 'Add this route to cart' button
   - onClickAddPlaceCartButton() - show select folder modal when user clicks place's cart icon
   - onClickModalBackground() - close modal or stop adding post/place to cart 
@@ -145,7 +145,7 @@ Rev. 1.4&nbsp;&nbsp;&nbsp;2021-12-17&nbsp;&nbsp;&nbsp;Revised Version <Br>
   - onClickCommentCreateButton() - call `POST 'post/:id/comment/'`. Create new comment into the post
   - onClickCommentDeleteButton() - when the author is currently logged in user, call `DELETE 'post/:id/comment/:cid/'`. Delete the user's comment into the post
   - onClickPostDeleteButton() - call deletPostAction when button is clicked
-6. **SelectFolderModal**
+5. **SelectFolderModal**
   - onClickFolder() - finish editing/creating if user was editing folder or creating a new folder
   - onClickEditFolder() - set state to edit folder
   - onClickMakeFolder() - set state to make a new folder
@@ -155,12 +155,12 @@ Rev. 1.4&nbsp;&nbsp;&nbsp;2021-12-17&nbsp;&nbsp;&nbsp;Revised Version <Br>
   - onPressEnterEditFolder() - call the same api with onCompleteEditFolder() when enter key is pressed
   - onCompleteMakeFolder() - call `PUT 'user/:id/folder/:fd/new/'` api. Make a folder
   - onPressEnterMakeFolder() - call the same api with onCompleteMakeFolder() when enter key is pressed
-7. **UserInfo**
-8. **EditProfile**
+6. **UserInfo**
+7. **EditProfile**
   - onChangeInputs() - change state with the given input
   - onChangeFile() - change userProfile Image with the given input
   - onClickEditProfileButton() - call `PUT 'user/:id/'` api. edit user's profile with 'userInputs' data
-9.  **CreateEditPost**
+8.  **CreateEditPost**
   - changeLocationQuery() - set state according to location input
   - onChangePlaceDescription() - set editing place state when user clicked 'edit description' button
   - onAddPlace() - set state when user added place to MyRoutes section
@@ -178,7 +178,7 @@ Rev. 1.4&nbsp;&nbsp;&nbsp;2021-12-17&nbsp;&nbsp;&nbsp;Revised Version <Br>
   - onClickTabButton() - change type of left-most tab between 'search' and 'place'
   - onClickRoute() - set state when route is selected on SelectRouteModal
   - onClickCloseModal() - close SelectRouteModal and set empty route as base route
-10. **MyPage**
+9. **MyPage**
   - onEditProfile() - change 'isSubmitted' state into true
   - onChangeEditFolder() - change folder name according to the user inputs
   - onClickEditFolder() - set folder inputs according to the inputs
