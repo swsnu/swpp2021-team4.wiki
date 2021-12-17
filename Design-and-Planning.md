@@ -27,12 +27,12 @@ Rev. 1.4&nbsp;&nbsp;&nbsp;2021-12-17&nbsp;&nbsp;&nbsp;Revised Version <Br>
 - If a user clicks “Sign Up” button -> moves to `Sign Up` page
 - If a user clicks “Sign in” button -> moves to `Sign in` page
   
-1. `Sign Up Page` (**/signup**)
+1. `Sign Up Page` (/signup)
 -	Signing up a new user
 -	Duplicate check for ‘email’ and 'username'
 -	If a user clicks ‘Sign up’ button -> gets signed in automatically and moves to `Main Page`
 
-2. `Sign In Page` (**/signin**)
+2. `Sign In Page` (/signin)
 -	Logging in with existing user account
 -	If a user clicks ‘Sign up’ button -> moves to `Sign up page`
 -	If a user fills inputs with valid values and clicks ‘Sign in’ button -> moves to `Main Page`
