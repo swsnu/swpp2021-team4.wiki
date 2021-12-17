@@ -3,31 +3,21 @@ Rev. 1.0&nbsp;&nbsp;&nbsp;2021-10-30&nbsp;&nbsp;&nbsp;Initial Version <Br>
 Rev. 1.1&nbsp;&nbsp;&nbsp;2021-11-13&nbsp;&nbsp;&nbsp;Revised Version  <Br>
 Rev. 1.2&nbsp;&nbsp;&nbsp;2021-11-27&nbsp;&nbsp;&nbsp;Revised Version <Br>
 Rev. 1.3&nbsp;&nbsp;&nbsp;2021-12-11&nbsp;&nbsp;&nbsp;Revised Version <Br>
+Rev. 1.4&nbsp;&nbsp;&nbsp;2021-12-17&nbsp;&nbsp;&nbsp;Revised Version <Br>
 
-### Notice
-Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
 
-# **<u>System Architecture</u>**
+# System Architecture
 ![System Architecture](https://user-images.githubusercontent.com/68706684/145794975-64188676-5d33-480c-93fc-768110012fd5.png)
 
 # Design Details 
-### **<u>Model</u>**
+### Model
 ![model drawio](https://user-images.githubusercontent.com/68706684/145668525-c2b59233-7f2a-4471-a7fa-c44a29f7e4ae.png)
 
-### **<u>Views</u>**
+### Views
 ![image](https://user-images.githubusercontent.com/68706684/145668315-c22dbb2d-74cc-4f79-8a05-b79fea61e408.png)
 
-1. `Sign Up Page` (**/signup**)
--	Signing up a new user
--	Duplicate check for ‘email’ and 'username'
--	If a user clicks ‘Sign up’ button -> moves to `Main Page`
 
-2. `Sign In Page` (**/signin**)
--	Logging in with existing user account
--	If a user clicks ‘Sign up’ button -> moves to `Sign up page`
--	If a user clicks ‘Sign in’ button -> moves to `Main Page`
-
-3. `NavBar`
+0. `NavBar`
 -	Header block will always be on the top of the page
 -	If a user is logged in, three buttons (“Create Route”, “My Page”, “Sign out”) will show up 
 	- If a user clicks “Create Route” button -> moves to `My route create page`
@@ -35,78 +25,67 @@ Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
 - If a user clicks “Sign out” button -> user is logged out.
 -  If a user is not logged in, two buttons (“Sign Up”, “Sign in”) will show up
 - If a user clicks “Sign Up” button -> moves to `Sign Up` page
-- If a user clicks “Sign in” button -> **moves to `Sign in` page**
+- If a user clicks “Sign in” button -> moves to `Sign in` page
+  
+1. `Sign Up Page` (**/signup**)
+-	Signing up a new user
+-	Duplicate check for ‘email’ and 'username'
+-	If a user clicks ‘Sign up’ button -> gets signed in automatically and moves to `Main Page`
 
-4. `Main Page` (/main)
+2. `Sign In Page` (**/signin**)
+-	Logging in with existing user account
+-	If a user clicks ‘Sign up’ button -> moves to `Sign up page`
+-	If a user fills inputs with valid values and clicks ‘Sign in’ button -> moves to `Main Page`
+
+3. `Main Page` (/main)
 *  If a user enters location, duration, season, travel theme and transportation and clicks ‘Search’ button, routes that match search input are shown. 
 * * If a user clicks one of those routes -> moves to `Other’s Detail Page`
-* Contains information about Tripick: how users can utilize service
+* Contains service information about Tripick: how users can utilize service
 
-5. `Other's Detail Page` (/post/:id)
+4. `Post Detail Page` (/post/show/:id)
 * Contains basic information about the route (author, location, days, season recommendation, theme) 
-* If a user clicks ‘author’ name** -> moves to `User Info` Page
-* Contains number of likes and comments regarding the route
+* If a user clicks ‘author’ name -> moves to `User Info` Page
+* Contains number of likes and comments regarding the route, if this post is shared.
 * Contains daily routes, specific places that consist of each route, transportation information between each place on the left section of the page.
 * Contains a map that marks route information
-* If a user clicks ‘Add this route to cart’ button, 	
-  1) If a user clicks “I’ll remember the folder on this page”, next time the user clicks another button, the route will be directly added to the same folder.
-  2) If a user does not click “I’ll remember the folder on this page” button, same popup will appear each time the user clicks a button.
-
 * If a user clicks ‘Add this to cart’ or ‘cart’ icon besides each place, the user can choose among several folders he or she created or can make a new folder to save the place or route. 
-* If user clicks one of the folders I created, and press “select” -> another popup appears and says “Successfully added to cart! Do you want to go to Create page?”
-  1) When the user clicks “Yes, I want to move!” -> moves to `My Route Create Page`
-  2) When the user clicks “No, I want to stay!” -> stay
-     Also, “Add this route to cart” button changes into “Delete this route to cart”
-     If the user clicks “Delete this route to cart” -> popup appears that says “Are you sure?”
-     1) When the user clicks “yes” -> the route is deleted from the cart 
-     2) When the user clicks “no” -> no changes 
-
-6. `My Route Create Page` (/post/create)
-* If a user clicks ‘search’ button -> a list of tourist attractions within the specific region pops up. 
-  1) if a user clicks one of the places among the list -> it should be added directly to the list of “Places” section
-  2) if a user clicks ‘cancel button’ -> no changes made
-* If a user clicks ‘search’ button and search specific place -> places that matches search input appear
-* If user clicks toggle button besides each place-> information about the place such as category, address, contact info, and homepage link appears
-* If a user clicks ‘delete’ button besides each place -> pop-up asking, “are you sure?” appears
-  1) If the user clicks “yes” -> corresponding place is deleted from the “Places” section
-  2) If the user clicks “no” -> no changes made
-* When a user clicks one of the places in the “Places” section and drag and drop to the “My Routes” section-> the place the user selected should be added to My Routes.
-* If a user clicks one the of the places in the “My Routes” section and drag and drop to the “Places” section-> the place the user selected is removed from “My Routes” and added to the “Places” section. 
-* User can also write down additional information about the route such as location, days, and season recommendation
-* If a user clicks “create” button-> moves to `My Route Page`
-
-7. `My Route Edit Page` (post/:id/edit)
-* If a user clicks ‘search’ button -> a list of tourist attractions within the specific region pops up. 
-  1) if a user clicks one of the places among the list -> it should be added directly to the list of “Places” section
-  2) if a user clicks ‘cancel button’ -> no changes made
-* If a user clicks ‘search’ button and search specific place -> places that matches search input appear
-* If a user clicks ‘delete’ button besides each place -> pop-up asking, “are you sure?” appears
-  1) If the user clicks “yes” -> corresponding place is deleted from the “Places” section
-  2) If the user clicks “no” -> no changes made
-* If a user clicks one of the places in the “Places” section and drag and drop to the “My Routes” section-> the place the user selected should be added to My Routes.
-* If a user clicks one the of the places in the “My Routes” section and drag and drop to the “Places” section-> the place the user selected is removed from “My Routes” and added to the “Places” section. 
-* If a user clicks toggle button besides each place-> information about the place such as category, address, contact info, and homepage link appears
-* User can also edit route information such as location, days, and season recommendation
-* If a user clicks “update” button-> moves to `My Route Page`
-
-8. `My Route Page` (/post/:id)
-* If a user clicks “share” button -> moves to `Post Detail page`
-* If a user clicks “Edit” button -> moves to `My Route Edit page`
-* If a user clicks “Delete” button -> a pop-up asking, “Are you sure?” appears
-  1) If the user clicks “yes” -> moves to previous page
-  2) When the user clicks “no” -> stay at the same page with no changes made
-
-9. `Post Detail Page` (/post/:id)
+* If user clicks one of the folders I created, and press “select” -> another popup appears and says “Successfully added to cart!”.
 * Contains number of likes and comments regarding the route
-* If a user clicks “Edit” button -> moves to `My Route Edit page`
-* If a user clicks “Delete” button -> a pop-up asking, “Are you sure?” appears
+
+* When logged user is author
+  * If a user clicks “Edit” button -> moves to `Create/Edit Post Page`
+  * If a user clicks “Delete” button -> a pop-up asking, “Are you sure?” appears
   1) If the user clicks “yes” -> moves to previous page
   2) If the user clicks “no” -> stay at the same page with no changes made
+  * Before the post is shared, user can see 'share' button next to edit and delete buttons. The button disappears after the post is shared.
 
-10. `User Info Page` (/user_info/:id)
-* Contains profile information about the user
+* When logged user is not author
+  * Instead of edit, delete and shared (if not shared), logged user can see 'Add this route to cart' button. If a user clicks ‘Add this route to cart’ button, the user get a pop-up that says "Successfuly added to cart!".
+
+5. `Create/Edit Post Page` (/post/create)
+* `Create` : All the users can see two modals when they enter `Create Page`. The first one shows a list of folders the user has created. Not only showing the list, user can edit the name of each folder and add a new one. After clicking one of the folders, user should click 'select' button. Then, the second modal appear, which is for the base route. It has a list of routes saved on the folder which was selcted on the previous modal, and 'empty route' button. If the user click a route on the list and click 'select' button, the modal disappears and the places and transportation of the route appear on `My Route` section. Instead, if the user click 'empty route' and 'select' button, `My Route` section is set empty.
+* `Edit` : Users don't see any of modals. Instead, all the inputs on this page are filled with the original information.
+
+* Header
+  * User can write down additional information about the route such as title, location, days, season recommendation, theme and availablility without car.
+  * If a user is creating, the user can see “create” button. -> moves to `My Post Detail Page` after clicking the button.
+  * If a user is editing, the user can see “edit” button -> moves to `My Post Detail Page` after clicking the button.
+* `Places/Search` section   
+  * As default, all the places on the selected folder is on the "Places" section.
+  * If a user clicks "Search" button, search tab appears instead of "Places" tab. If a user searchs places with keywords, places that matches search input appear. 
+  * If a user clicks one of 'cart' icons on the search result list, the place is added directly to the list of "Places" section. If a user clicks toggle button besides each place-> information about the place such as category, address, contact info, and homepage link appears.
+  * If a user clicks "Places" button -> the user can see "Places" tab, instead of "Search" tab. Each place on the list has 'add' button and 'delete' button. If a user clicks 'add' button, the place is added on "My Routes" section. If a user clicks ‘delete’ button, the place is deleted from the “Places” section. Instead of clicking 'add' button, users can click one of the places in the “Places” section and drag and drop to the “My Routes” section. The place the user selected is added to My Routes, as well.
+* `My Route` section
+  * User can add and delete days of the trip by clicking 'add' button and 'delete' button placed on the top of this section.
+  * Each place on this section also has a toogle button which has same function with the one on `Places` section. If a user clicks one the of the places in the “My Routes” section and drag and drop to the “Places” section-> the place the user selected is removed from “My Routes” and added to the “Places” section. 
+  * User can also set each transportation between two places. If the user clicks the select input and selects one of transportations, calculated time appears on the right of select input.
+* `Map` section
+  * When the user select location on the header, the center of map is set automatically.
+
+6. `User Info Page` (/user_info/:id)
+* Contains profile image, email and username.
 * If the logged in user is same as the user in user page: 
-    * If a user clicks “Edit My Profile” button -> moves to `Edit Profile page`
+    * If a user clicks “Edit” button -> moves to `Edit Profile page`
     * In the sidebar, user can either select the ‘folders’ toggle, ‘shared routes’ button, or ‘like routes’ button   
 	*  If a user clicks ‘folders’ toggle -> folders the user created appear.   
            If a user clicks one of those folders -> three tabs (Saved Routes, Place in cart, Route in cart) appear.   
@@ -115,12 +94,13 @@ Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
               iii) If a user clicks ‘Route in cart’ -> routes the user added to the cart appear.   
     * If a user clicks ‘shared routes’ button -> routes the user shared appear
     * If a user clicks ‘like routes’ button -> routes the user pressed ‘like’ button should appear
-* If the logged in user is different from the user in user page:    
+* If the logged user is different from the user in user page:    
     The route list the user shared with others should appear along with profile information. 
 
-11. `Edit Profile Page` (/edit_profile)
--	A user can change ID/nickname/password
--	If a user clicks ‘Confirm Change’ button -> moves to `UserInfo Page` with changes saved
+7. `Edit Profile Page` (/edit_profile)
+-	Users can change profile image, nickname, and password.
+- If a user change profile image by 'change image' input, preview of the image appear.
+-	If a user clicks ‘Confirm Change’ button -> moves to `My Page` with changes saved.
 
 ### Frontend Design
 
@@ -194,8 +174,8 @@ Revised parts for sprint4 are marked as **<u>underline + bold</u>** style.
     - onClickFolder() - call `GET 'user/:id/folder/:fid/'` api. render all the posts and places that user added on the selected folder
     - onClickLike() - call `GET 'user/:id/like/'` api. Render all the posts that user liked
     - onClickShare() - call `GET 'user/:id/share/'` api. Render all the posts that user shared
-    - **<u>onClickUncartPlaceCart() - call `DELETE 'place/:id/cart/'` api. Remove places in cart</u>**
-    - **<u>onClickUncartPostCart() - call. `DELETE 'post/:id/cart/'` api. Remove posts in cart</u>**
+    - onClickUncartPlaceCart() - call `DELETE 'place/:id/cart/'` api. Remove places in cart
+    - onClickUncartPostCart() - call. `DELETE 'post/:id/cart/'` api. Remove posts in cart
 
 ### Components
 
@@ -490,7 +470,7 @@ Each post in shared_posts only includes *id, thumbnail_image, title, author_name
 | post/search/                  | Get post search result | X                      | X              | X                   |
 | post/create/                  | X                      | Create post            | X              | X                   |
 | post/:post_id/                | Get post information   | X                      | X              | X                   |
-| **<u>post/:post_id/routes/**</u>|**<u>Get post place info</u>**|**<u>X</u>**    | **<u>X</u>**   | **<u>X</u>**        |
+| post/:post_id/routes/         | Get post place info    | X                      | X              | X                   |
 | post/:post_id/share/          | Share post             | X                      | X              | X                   |
 | post/:post_id/edit/           | X                      | X                      | Edit post info | Delete post         |
 | post/:post_id/cart/:fid/      | X                      | Add post in cart       | X              | Remove post in Cart |
@@ -510,7 +490,7 @@ request : { authorization, title, header_image, thumbnail_image, days, folder_id
 response : { id, title, author_name, author_id, header_image, thumbnail_image, days, folder_id, is_shared, theme, season, location, availableWithoutCar, places, pathList}
 ```
 Each place in *places* should include all necessary fields. <br>
-<u>**`path_list` and `pathList` fields are respectively added to request and response body**</u>
+`path_list` and `pathList` fields are respectively added to request and response body
 
 - POST post/search/ 
 ```
@@ -525,9 +505,9 @@ response : { id, title, author_name, author_id, days, is_shared, theme, comments
 ```
 Each comment in *comments* should include *id, content, author_id, username, profile_image* and *created_at*.
 Each place in *places* should include all necessary fields. <br>
-<u>**`pathList` field is added to response body**</u>
+`pathList` field is added to response body
 
-- **<u>GET post/:post_id/routes/ </u>**
+- GET post/:post_id/routes/ 
 ```
 request: {  }
 response:{places}
@@ -544,7 +524,7 @@ request : { authorization, title, header_image, thumbnail_image, days, folder_id
 response : { id, title, author_name, author_id, header_image, thumbnail_image, days, folder_name, folder_id, is_share, theme, season, location, availableWithoutCar, places, pathList }
 ```
 Each place in *places* should include all necessary fields. <br>
-<u>**`path_list` and `pathList` fields are respectively added to request and response body**</u>
+`path_list` and `pathList` fields are respectively added to request and response body
 
 - DELETE post/:post_id/edit/
 ```
@@ -629,40 +609,38 @@ response : {  }
 # Implementation Plan  
 There are a number of tasks for future sprints. However, some tasks need dependencies that have to be addressed before starting the tasks. For example, every model should be made first according to model design before writing Frontend components since there are several pages that should fetch model data. Additionally, our team will make raw data to test whether post detail page works as expected.   
 
-| URL                         | page                          | Feature                                                    | Days         | Sprints         | Person                       | Challenge                                       |
-| --------------------------- | ----------------------------- | ---------------------------------------------------------- | ------------ | --------------- | ---------------------------- | ----------------------------------------------- |
-|                             | NavBar                        | redirection                                                | 1            | 3               | jeongwoo                     |                                                 |
-|                             | raw data                      | raw data makeup                                            | 3            | 3               | nayoung, jeongwoo            |                                                 |
-| /sign_up                    | SignUpPage                    | user sign up                                               | 1            | 3               | nayoung, jeongwoo            |                                                 |
-| /sign_in                    | SignInPage                    | user sign in                                               | 1            | 3               | nayoung, jeongwoo            |                                                 |
-| /main                       | MainPage                      | search filters, sort                                       | 3            | 4               |  **<u> mina</u>**                   |                                                 |
-|                             |                               | show search results                                        | 2            | 4               | mina                         |                                                 |
-|                             |                               | show serviceInfo, footer                                   | 1            | 5               |  **<u> mina</u>**                     |                                                 |
-| /post/:id                   | PostDetailPage                | header                                                     | 1            | 3               | yebin                        |                                                 |
-|                             |                               | route render, place description&info toggle                | 1            | 3               | ~~**mina,**~~ yebin          | retrieving place information from kakao map api |
-|                             |                               | add place, post to cart                                    | 2            | 3               | ~~**mina,**~~ yebin          |                                                 |
-|                             |                               | select folder modal                                        | 2            | 3               | yebin                        |                                                 |
-|                             |                               | markups in map                                             | 1            | 4               | jeongwoo                     |                                                 |
-|                             |                               | ~~**paths in map**~~                                       | ~~**2**~~    | ~~**4**~~       | ~~**jeongwoo**~~             | ~~**show path using kakaonavi api**~~           |
-|                             |                               | (if author is current logged in user) edit ,delete post    | 1            | 4               | nayoung                      |                                                 |
-|                             |                               | likes, comments                                            | 2            | 4               | yebin                        |                                                 |
-|                             |                               | share post                                                 | 1            | **<u>5</u>**    | **<u>nayoung</u>**           |                                                 |
-| /post/create /post/:id/edit | **<u>CreateEditPostPage</u>** | header                                                     | 3            | **<u>4, 5</u>** | **<u>jeongwoo, nayoung</u>** |                                                 |
-|                             |                               | add, delete days                                           | 1            | **<u>5</u>**    | jeongwoo                     |                                                 |
-|                             |                               | markups in map                                             | 1            | 4               | jeongwoo                     |                                                 |
-|                             |                               | ~~**paths in map**~~                                       | ~~**2**~~    | ~~**4**~~       | ~~**jeongwoo**~~             |                                                 |
-|                             |                               | paths calculation                                          | 1            | **<u>5</u>**    | jeongwoo                     |                                                 |
-|                             |                               | show place info                                            | **<u>2</u>** | 4               | jeongwoo                     |                                                 |
-|                             |                               | **<u>write and show place description</u>**                | **<u>1</u>** | **<u>5</u>**    | **<u>nayoung</u>**           |                                                 |
-|                             |                               | drag and drop between My Routes&Places                     | 5            | **<u>5</u>**    | ~~**jeongwoo,**~~ yebin      | drag and drop feature implementation            |
-|                             |                               | drag and drop between places in My Routes                  | 5            | **<u>5</u>**    | ~~**jeongwoo,**~~ yebin      |                                                 |
-|                             |                               | upload images on S3                               | 3    | 5       | nayoung              | S3 settings on Django                   |
-| /user_info/:id              | UserInfo Page                 | sidebar                                                    | 1            | 3               | mina                         |                                                 |
-|                             |                               | shared route, liked route                                  | 1            | 3               | mina, nayoung                |                                                 |
-|                             |                               | edit folder                                                | 1            | 3               | nayoung                      |                                                 |
-|                             |                               | show and delete Saved Routes, Place in cart, Route in cart | 1            | 4               | mina, nayoung                |                                                 |
-|                             |                               | delete folder                                              | 1            | 4               | nayoung                      |                                                 |
-| /edit_profile               | Edit Profile Page             | edit profile image/username/password                       | 1            | 3               | nayoung, yebin               |                                                 |
+| URL                         | page               | Feature                                                    | Days | Sprints | Person            | Challenge                                       |
+| --------------------------- | ------------------ | ---------------------------------------------------------- | ---- | ------- | ----------------- | ----------------------------------------------- |
+|                             | NavBar             | redirection                                                | 1    | 3       | jeongwoo          |                                                 |
+|                             | raw data           | raw data makeup                                            | 3    | 3       | nayoung, jeongwoo |                                                 |
+| /sign_up                    | SignUpPage         | user sign up                                               | 1    | 3       | nayoung, jeongwoo |                                                 |
+| /sign_in                    | SignInPage         | user sign in                                               | 1    | 3       | nayoung, jeongwoo |                                                 |
+| /main                       | MainPage           | search filters, sort                                       | 3    | 4       | mina              |                                                 |
+|                             |                    | show search results                                        | 2    | 4       | mina              |                                                 |
+|                             |                    | show serviceInfo, footer                                   | 1    | 5       | mina              |                                                 |
+| /post/:id                   | PostDetailPage     | header                                                     | 1    | 3       | yebin             |                                                 |
+|                             |                    | route render, place description&info toggle                | 1    | 3       | yebin             | retrieving place information from kakao map api |
+|                             |                    | add place, post to cart                                    | 2    | 3       | yebin             |                                                 |
+|                             |                    | select folder modal                                        | 2    | 3       | yebin             |                                                 |
+|                             |                    | markups in map                                             | 1    | 4       | jeongwoo          |                                                 |
+|                             |                    | (if author is current logged in user) edit ,delete post    | 1    | 4       | nayoung           |                                                 |
+|                             |                    | likes, comments                                            | 2    | 4       | yebin             |                                                 |
+|                             |                    | share post                                                 | 1    | 5       | nayoung           |                                                 |
+| /post/create /post/:id/edit | CreateEditPostPage | header                                                     | 3    | 4, 5    | jeongwoo, nayoung |                                                 |
+|                             |                    | add, delete days                                           | 1    | 5       | jeongwoo          |                                                 |
+|                             |                    | markups in map                                             | 1    | 4       | jeongwoo          |                                                 |
+|                             |                    | paths calculation                                          | 1    | 5       | jeongwoo          |                                                 |
+|                             |                    | show place info                                            | 2    | 4       | jeongwoo          |                                                 |
+|                             |                    | write and show place description                           | 1    | 5       | nayoung           |                                                 |
+|                             |                    | drag and drop between My Routes&Places                     | 5    | 5       | yebin             | drag and drop feature implementation            |
+|                             |                    | drag and drop between places in My Routes                  | 5    | 5       | yebin             |                                                 |
+|                             |                    | upload images on S3                                        | 3    | 5       | nayoung           | S3 settings on Django                           |
+| /user_info/:id              | UserInfo Page      | sidebar                                                    | 1    | 3       | mina              |                                                 |
+|                             |                    | shared route, liked route                                  | 1    | 3       | mina, nayoung     |                                                 |
+|                             |                    | edit folder                                                | 1    | 3       | nayoung           |                                                 |
+|                             |                    | show and delete Saved Routes, Place in cart, Route in cart | 1    | 4       | mina, nayoung     |                                                 |
+|                             |                    | delete folder                                              | 1    | 4       | nayoung           |                                                 |
+| /edit_profile               | Edit Profile Page  | edit profile image/username/password                       | 1    | 3       | nayoung, yebin    |                                                 |
 
 # Testing Plan   
 ### Unit Testing
@@ -680,4 +658,4 @@ We will use Jest and Enzyme for acceptance test to check whether expected outcom
 For Integration Test, Travis CI will be used. 
 
 ### Testing goal
-Achieving test coverage over **<u> 80%</u>** is our testing goal. We will check both our test accuracy and test coverage. 
+Achieving test coverage over  80% is our testing goal. We will check both our test accuracy and test coverage. 
