@@ -107,12 +107,13 @@ Rev. 1.4&nbsp;&nbsp;&nbsp;2021-12-17&nbsp;&nbsp;&nbsp;Revised Version <Br>
 ### 1. Component Organizations
 **Containers**
 <br/><br/>
-<img width="756" alt="container1" src="https://user-images.githubusercontent.com/81066071/139526962-87938dbc-afae-4d48-9c1a-85e82f449878.png">
-<img width="630" alt="container2" src="https://user-images.githubusercontent.com/81066071/139526968-a9240f3b-5763-4946-b89e-78fe338fb46c.png">
-<br/><br/>
+<img width="685" alt="스크린샷 2021-12-18 오전 10 12 09" src="https://user-images.githubusercontent.com/81066071/146623962-83b6dbd7-58dc-4488-b893-3f654dfd7173.png">
+<img width="701" alt="스크린샷 2021-12-18 오전 10 12 29" src="https://user-images.githubusercontent.com/81066071/146623977-bde00cc3-5a67-488d-a43a-830035a97b00.png">
+<br></br>
 **Components**
-<img width="791" alt="component3" src="https://user-images.githubusercontent.com/81066071/139527010-8a3a3d13-137d-442a-81bd-453dd6e9df6c.png">
-<img width="789" alt="component4" src="https://user-images.githubusercontent.com/81066071/139527023-af38370a-eca8-49bf-81ec-5367f532c23e.png">
+<br/><br/>
+<img width="524" alt="스크린샷 2021-12-18 오전 10 08 25" src="https://user-images.githubusercontent.com/81066071/146623924-b575e4de-aeb2-4ae9-83f4-25cfc3548617.png">
+<img width="486" alt="스크린샷 2021-12-18 오전 10 11 31" src="https://user-images.githubusercontent.com/81066071/146623943-40a55eee-665c-4aa1-8649-db9f4891491a.png">
 
 ### 2. Component functionalities
 
